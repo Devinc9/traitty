@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YOD × WePredict 線上資源總覽</title>
+<meta name="description" content="YOD宥定 × WePredict 企業 AI 方案、產品介紹與政府補助資訊（內部用）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 設計權杖來源：Traitty AI Design System（colors_and_type.css，版本 1793786301-81ba） */
+:root{
+  --t-brand-600:#5B19D9;
+  --t-brand-500:#6A25F4;
+  --t-brand-100:#EDE9FE;
+  --t-brand-50:#F5F3FF;
+  --t-avatar-violet:#C7BFFF;
+  --t-bg-page:radial-gradient(ellipse at top,#FFFFFF 0%,#F3F0FF 40%,#E0E7FF 100%);
+  --t-fg-1:#111827;
+  --t-fg-2:#374151;
+  --t-fg-3:#6B7280;
+  --t-border-card:rgba(212,215,218,0.8);
+  --t-border-brand:rgba(106,37,244,0.4);
+  --t-shadow-lg:0 10px 40px -10px rgba(0,0,0,0.08);
+  --t-shadow-glow:0 8px 30px rgba(106,37,244,0.20);
+  --t-r-lg:20px;
+  --t-r-pill:9999px;
+  --t-font-sans:"Inter","Noto Sans TC",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --t-font-zh:"Noto Sans TC","Inter",-apple-system,sans-serif;
+  --t-ease-out:cubic-bezier(0.22,1,0.36,1);
+  --t-dur-fast:120ms;
+  --t-dur-base:200ms;
+}
+*{box-sizing:border-box}
+html{background:#E0E7FF}
+body{margin:0;min-height:100vh;background:var(--t-bg-page);font-family:var(--t-font-sans);color:var(--t-fg-2);-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:64px 20px 80px;display:flex;flex-direction:column;gap:40px}
+.head{display:flex;flex-direction:column;gap:12px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;line-height:1.4;color:var(--t-brand-500)}
+h1{margin:0;font-family:var(--t-font-zh);font-size:clamp(28px,5vw,36px);font-weight:500;line-height:1.25;color:var(--t-fg-1)}
+.sub{margin:0;font-size:16px;font-weight:500;line-height:1.6;color:var(--t-fg-3)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--t-border-card),transparent)}
+section{display:flex;flex-direction:column;gap:16px}
+h2{margin:0;font-size:18px;font-weight:700;line-height:1.4;color:var(--t-fg-1)}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 20px;background:#FFFFFF;border:1px solid var(--t-border-card);border-radius:var(--t-r-lg);box-shadow:var(--t-shadow-lg);transition:border-color var(--t-dur-fast) var(--t-ease-out),box-shadow var(--t-dur-fast) var(--t-ease-out),transform var(--t-dur-fast) var(--t-ease-out)}
+.card:hover{border-color:var(--t-border-brand);box-shadow:var(--t-shadow-glow);transform:translateY(-1px)}
+.link{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--t-fg-2);border-radius:10px}
+.link:focus-visible,.copy:focus-visible{outline:2px solid var(--t-brand-500);outline-offset:3px}
+.ttl{font-size:17px;font-weight:600;line-height:1.45;color:var(--t-fg-1)}
+.link:hover .ttl{color:var(--t-brand-600)}
+.ttl svg{display:inline-block;vertical-align:-1px;margin-left:6px}
+.dsc{font-size:14px;line-height:1.65;color:var(--t-fg-3)}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:1px solid var(--t-border-brand);border-radius:var(--t-r-pill);background:var(--t-brand-50);color:var(--t-brand-600);font:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background-color var(--t-dur-fast) var(--t-ease-out),transform var(--t-dur-fast) var(--t-ease-out)}
+.copy:hover{background:var(--t-brand-100)}
+.copy:active{transform:scale(.98)}
+.toast{position:fixed;left:0;right:0;bottom:24px;margin:0 auto;width:fit-content;z-index:10;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);padding:12px 18px;border-radius:var(--t-r-pill);background:var(--t-fg-1);color:#FFFFFF;font-size:14px;line-height:1.4;box-shadow:var(--t-shadow-glow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity var(--t-dur-base) var(--t-ease-out),transform var(--t-dur-base) var(--t-ease-out)}
+.toast.on{opacity:1;transform:translateY(0)}
+.toast svg{flex:none}
+.toast .msg{min-width:0;overflow-wrap:anywhere}
+.toast:not(.ok) svg{display:none}
+@media (max-width:480px){.wrap{padding:48px 16px 64px}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){.card,.copy,.toast{transition:none}.card:hover,.copy:active{transform:none}.toast,.toast.on{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="head">
+<p class="eyebrow">YOD宥定 × WePredict</p>
+<h1>線上資源總覽</h1>
+<p class="sub">企業 AI 方案、產品介紹與政府補助資訊(內部用)</p>
+</header>
+
+<div class="rule" aria-hidden="true"></div>
+
+<section aria-labelledby="sec-solutions">
+<h2 id="sec-solutions">企業方案與產品</h2>
+<ul>
+<li class="card"><a class="link" href="https://yodm.tw/for_enterprise"><span class="ttl">WePredict AI 企業智慧經營解決方案（企業客戶版）<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">從經營需求出發，涵蓋五大主題、十項服務，可互動探索需求與模擬 AI 功能。</span></a><button class="copy" type="button" data-url="https://yodm.tw/for_enterprise" title="yodm.tw/for_enterprise" aria-label="複製短網址 yodm.tw/for_enterprise"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/aikit"><span class="ttl">YOD 宥定企業 AI 解決方案<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">AI 人才通、AI 企業助理、MiniBot AI 小客服三項核心產品入口。</span></a><button class="copy" type="button" data-url="https://yodm.tw/aikit" title="yodm.tw/aikit" aria-label="複製短網址 yodm.tw/aikit"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/_talent_master"><span class="ttl">WePredict AI 人才通<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">人才特質評鑑結合 AI，協助選才、新人帶領、主管溝通、團隊管理與留才。</span></a><button class="copy" type="button" data-url="https://yodm.tw/_talent_master" title="yodm.tw/_talent_master" aria-label="複製短網址 yodm.tw/_talent_master"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/wp_agent"><span class="ttl">WePredict AI 企業助理（AI&nbsp;Agent）<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">AI Agent 融入業務、報價、採購、行政與財會流程，附六支操作示範影片。</span></a><button class="copy" type="button" data-url="https://yodm.tw/wp_agent" title="yodm.tw/wp_agent" aria-label="複製短網址 yodm.tw/wp_agent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/minibot"><span class="ttl">MiniBot AI 客服小幫手<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">以企業既有商品與服務資料建立專屬 AI 客服，應用於官網問答與真人客服引導。</span></a><button class="copy" type="button" data-url="https://yodm.tw/minibot" title="yodm.tw/minibot" aria-label="複製短網址 yodm.tw/minibot"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+</ul>
+</section>
+
+<section aria-labelledby="sec-subsidy">
+<h2 id="sec-subsidy">政府補助申請</h2>
+<ul>
+<li class="card"><a class="link" href="https://yodm.tw/ida_apply"><span class="ttl">AI 人才通申請與現金補貼操作指引<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">透過產業競爭力輔導團申請診斷輔導、工具導入與人才培訓補貼，附營業項目查詢。</span></a><button class="copy" type="button" data-url="https://yodm.tw/ida_apply" title="yodm.tw/ida_apply" aria-label="複製短網址 yodm.tw/ida_apply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+</ul>
+</section>
+
+<section aria-labelledby="sec-partner">
+<h2 id="sec-partner">合作夥伴與業務工具</h2>
+<ul>
+<li class="card"><a class="link" href="https://yodm.tw/solutions"><span class="ttl">WePredict 企業 AI 方案地圖（銷售夥伴版）<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">各項產品與顧問服務的適用對象、企業痛點、功能、效益與需求篩選。</span></a><button class="copy" type="button" data-url="https://yodm.tw/solutions" title="yodm.tw/solutions" aria-label="複製短網址 yodm.tw/solutions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/ai_ida"><span class="ttl">Traitty AI 產發署補助資訊<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">入選產發署 AI 工具庫的四項導入方案，以及產品價值與補助搭配方式。</span></a><button class="copy" type="button" data-url="https://yodm.tw/ai_ida" title="yodm.tw/ai_ida" aria-label="複製短網址 yodm.tw/ai_ida"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+<li class="card"><a class="link" href="https://yodm.tw/supfinder"><span class="ttl">SupFinder 政府補助快篩工具<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A25F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span><span class="dsc">收錄 68 項補助計畫，可依公司名稱或統編篩選資格，並產出 PDF 補助建議單。</span></a><button class="copy" type="button" data-url="https://yodm.tw/supfinder" title="yodm.tw/supfinder" aria-label="複製短網址 yodm.tw/supfinder"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製短網址</button></li>
+</ul>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7BFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="msg" id="toast-msg"></span></div>
+
+<script>
+(function () {
+  var toast = document.getElementById('toast');
+  var msg = document.getElementById('toast-msg');
+  var timer;
+
+  function show(ok, url) {
+    clearTimeout(timer);
+    msg.textContent = (ok ? '已複製：' : '無法自動複製，請手動複製：') + url;
+    toast.classList.toggle('ok', ok);
+    toast.classList.add('on');
+    timer = setTimeout(function () { toast.classList.remove('on'); }, 2400);
+  }
+
+  // 舊瀏覽器或非 HTTPS 環境的備援複製方式
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var url = btn.getAttribute('data-url');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(
+        function () { show(true, url); },
+        function () { show(legacyCopy(url), url); }
+      );
+    } else {
+      show(legacyCopy(url), url);
+    }
+  });
+})();
+</script>
+</body>
+</html>
