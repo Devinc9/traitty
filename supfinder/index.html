@@ -89,6 +89,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .lk .pk small{display:block;color:var(--ink-3)}.lk .ok{background:var(--ok-soft);border-radius:8px;padding:8px 10px}.lk .err{background:var(--warn-soft);border-radius:8px;padding:8px 10px}
 .lk ul{margin:4px 0 0;padding-left:1.1em;max-height:140px;overflow:auto}
 #print{display:none}
+[hidden]{display:none!important}
+.cur{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:var(--surface-2);border-radius:8px;padding:7px 10px;margin-bottom:12px;font-size:13px}
+.cur b{font-weight:700}.cur .btn{padding:3px 10px;font-size:13px;margin-left:auto}
+.warnbox{background:var(--warn-soft);border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 8px}
+.warnbox .row{margin-top:6px}.warnbox .btn{padding:3px 10px;font-size:13px}.warnbox.flash{outline:2px solid var(--bad)}
+.lk .row .btn{padding:3px 10px;font-size:13px}
 footer{margin-top:30px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:12px}
 @media print{
   @page{size:A4;margin:14mm}
@@ -101,6 +107,8 @@ footer{margin-top:30px;font-size:12px;color:var(--ink-3);border-top:1px solid va
   #print .k{color:#555;font-size:9.5pt}
   #print ul{margin:2px 0 4px;padding-left:1.2em;overflow-wrap:anywhere;word-break:break-all}
   #print a{color:#000;text-decoration:none}
+  #print .cols ul{columns:2;column-gap:18px}
+  #print .stop{border:2px solid #b3261e;color:#b3261e;border-radius:6px;padding:6px 10px;font-weight:700}
 }
 </style>
 </head>
@@ -114,14 +122,17 @@ footer{margin-top:30px;font-size:12px;color:var(--ink-3);border-top:1px solid va
   <div class="urgent" id="urgent"></div>
   <div class="layout">
     <form class="panel form" id="form" autocomplete="off" onsubmit="return false">
+      <div class="cur" id="cur" hidden aria-live="polite"></div>
       <fieldset><legend>查公司（統編或名稱）</legend>
         <div class="row" style="flex-wrap:nowrap"><input id="lk" placeholder="例：84955275 或 廣源" style="flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px"><button type="button" class="btn primary" id="lkBtn">查詢</button></div>
         <div id="lkOut" class="lk" aria-live="polite"></div>
+        <div id="swNote" class="lk" aria-live="polite"></div>
         <div class="lk" id="pasteBox"><div class="note">按「查詢」會自動帶入名稱、統編、縣市與所營事業代碼。要補資本額、設立年、工廠登記、出進口、稅籍行業：點結果裡的台灣公司網連結，該頁全選（Ctrl／⌘＋A）複製，貼到下面。</div>
         <textarea id="paste" rows="2" placeholder="貼上台灣公司網整頁內容" style="width:100%;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px"></textarea></div>
       </fieldset>
       <fieldset><legend>企業基本資料</legend>
         <div class="g2"><label class="f">公司名稱<input id="name"></label><label class="f">統一編號<input id="taxId" inputmode="numeric"></label></div>
+        <div id="idWarn" class="warnbox" role="alert" hidden></div>
         <div class="g2"><label class="f">所在縣市<select id="city"></select></label><label class="f">設立年（西元）<input id="year" inputmode="numeric" placeholder="例：1994"></label></div>
         <div class="g3"><label class="f">實收資本額（萬）<input id="capital" inputmode="numeric"></label><label class="f">員工數<input id="emp" inputmode="numeric"></label><label class="f">門市／據點數<input id="stores" inputmode="numeric"></label></div>
         <label class="f">主要產業<select id="industry">
@@ -152,9 +163,13 @@ const QS=[["factory","有工廠登記","一般工廠登記，不含臨時登記"
 const BQ=[["is_branch","申請主體是分公司","分公司有統編也不行"],["china_capital","有陸資","投審司名錄；第三地區陸資 > 30% 或具控制力"],["neg_equity","最近一期淨值為負",""],["had_rd","已獲研發轉型支持補助","個案或產業聯盟"],["in_overseas_layout","正執行「布局海外市場計畫」","產發署計畫"]];
 const TL={any:"不限產業與規模",uni:"與大學老師合作",kids:"有育兒或請產假、育嬰假的員工",elderly:"有滿 65 歲想續僱的員工",emp3:"僱用 3 人以上",disab:"有身障或中高齡員工需調整工作",mfg_factory:"工廠登記",special_factory:"特定工廠／納管",mfg_any:"製造業身分",related_tech_svc:"關聯技術服務業（113 年起服務製造業實績）",tech_svc:"指定技術服務業",infosvc:"資訊服務業",design:"設計業",svc_tax:"稅籍屬商業服務業",import_export:"出進口廠商登記",sme:"中小企業",under30:"員工 30 人以下",us_tariff:"美國關稅影響佐證",intl_impact:"受國際經貿局勢影響",stores20:"帶動 20 家以上店家",sites200:"3 處場域、200 家據點",done_diag:"已完成 19+1 診斷",taipei_new:"臺北市新設 1 年內",taipei:"位於臺北市",taichung:"位於臺中市",south:"位於嘉義、臺南、高雄、屏東",startup8:"設立未滿 8 年",founded2018:"2018 年後設立",energy_user:"契約用電 ≥ 100 瓩",agri:"農企業、農民團體或智農技服業者",culture:"文化創意事業",incubator:"育成機構",youth_team:"青年創業團隊",startup_team:"新創團隊",founder:"個人創業者",worker:"在職勞工個人",district:"商圈組織",association:"公協會或團體",mice:"會展主辦單位"};
 const BL={is_branch:"分公司",china_capital:"陸資",neg_equity:"淨值為負",had_rd:"已獲研發轉型補助",in_overseas_layout:"執行中布局海外市場計畫"};
+const TOOL="v1.5";
 const KEY="wp-subsidy-finder-v1";
 let F=blank();try{const s=localStorage.getItem(KEY);if(s)F=Object.assign(blank(),JSON.parse(s));}catch(e){}
-function blank(){return{name:"",taxId:"",city:"",year:"",capital:"",emp:"",stores:"",industry:"",goals:[],a:{},past:"",memo:"",picked:{}}}
+function blank(){return{name:"",taxId:"",cid:"",city:"",year:"",capital:"",emp:"",stores:"",industry:"",goals:[],a:{},past:"",memo:"",picked:{}}}
+/* v1.5: cid = 目前表單資料所屬公司的統編（查詢／貼上時綁定）。v1.4 存檔沒有 cid，用 taxId 補上 */
+if(!F.cid&&F.taxId)F.cid=String(F.taxId).trim();
+let restored=!!(F.name||F.taxId);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(F));}catch(e){}}
 function h(t,p){const e=document.createElement(t);if(p)for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}for(let i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(c=>{if(c==null||c===false)return;e.append(c instanceof Node?c:document.createTextNode(String(c)))});return e}
 const $=id=>document.getElementById(id);
@@ -197,7 +212,32 @@ function seg(store,k,lab,hint){const cur=store[k]||"?";const s=h("div",{class:"s
 function buildForm(){const c=$("city");c.replaceChildren(h("option",{value:"",text:"請選擇"}),...CITIES.map(x=>h("option",{value:x,text:x})));
   $("qs").replaceChildren(...QS.map(([k,l,hh])=>seg(F.a,k,l,hh)));$("bqs").replaceChildren(...BQ.map(([k,l,hh])=>seg(F.a,k,l,hh)));
   const gs=$("goals");gs.replaceChildren(...Object.entries(DATA.goals).map(([k,l])=>h("button",{type:"button",class:"chip","aria-pressed":String(F.goals.includes(k)),text:l,onclick:e=>{const i=F.goals.indexOf(k);if(i>=0)F.goals.splice(i,1);else F.goals.push(k);e.currentTarget.setAttribute("aria-pressed",String(i<0));changed()}})));
-  ["name","taxId","city","year","capital","emp","stores","industry","past","memo"].forEach(id=>{const el=$(id);el.value=F[id]||"";el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{F[id]=el.value;changed()})})}
+  ["name","taxId","city","year","capital","emp","stores","industry","past","memo"].forEach(id=>{$(id).value=F[id]||""})}
+function bindFields(){["name","taxId","city","year","capital","emp","stores","industry","past","memo"].forEach(id=>{const el=$(id);el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{F[id]=el.value;if(id==="taxId")checkManualId();changed()})})}
+/* ---- v1.5 company switching ---- */
+function nm(s){return half(s||"").replace(/\s+/g,"").replace(/台/g,"臺")}
+function otherCompany(id,name){id=half(id||"");if(F.taxId&&id)return half(F.taxId)!==id;if(F.name&&name)return nm(F.name)!==nm(name);return false}
+function bindCompany(id,name,apply){let prev=null;
+  if(otherCompany(id,name)){prev=JSON.parse(JSON.stringify(F));F=blank()}
+  apply();F.cid=half(F.taxId||id||"");restored=false;hideWarn();save();buildForm();render();
+  if(prev)swMsg(prev,apply);else $("swNote").replaceChildren()}
+function swMsg(prev,apply){const who="「"+(prev.name||"未填名稱")+"」"+(prev.taxId?"（"+prev.taxId+"）":"");
+  $("swNote").replaceChildren(h("div",{class:"err"},h("b",{text:"已換公司："}),"上一家"+who+"的工廠登記、關稅影響、資本額、備註、目標與勾選都已清除。「登記與資格」「排除條件」請為這家重新回答。",
+    h("div",{class:"row"},h("button",{type:"button",class:"btn",text:"其實是同一家，還原上一家的填答",onclick:()=>{F=prev;apply();F.cid=half(F.taxId);save();buildForm();render();
+      $("swNote").replaceChildren(h("div",{class:"err",text:"已還原上一家的填答並合併這次帶入的資料，請逐項確認都屬於這家公司。"}))}}))))}
+function hasOtherData(){return !!(F.city||F.year||F.capital||F.emp||F.stores||F.industry||F.past||F.memo||F.goals.length||Object.keys(F.a).length||Object.keys(F.picked).length)}
+function checkManualId(){const v=half(F.taxId||"");if(!/^\d{8}$/.test(v)){if(!v)hideWarn();return}
+  if(!F.cid||v===F.cid||!hasOtherData()){F.cid=v;hideWarn();return}showWarn(v)}
+function showWarn(v){const w=$("idWarn"),old=F.cid;w.hidden=false;w.classList.remove("flash");
+  w.replaceChildren(h("b",{text:"統編改成 "+v+"，下面的資料還是 "+old+" 那家的。"}),h("div",{class:"note",text:"工廠登記、關稅影響、資本額、備註會影響資格判斷與建議單。換公司就清除重查；處理前不能列印。"}),
+    h("div",{class:"row"},h("button",{type:"button",class:"btn primary",text:"換公司：清除並查詢 "+v,onclick:()=>{resetAll();setVal("taxId",v);F.cid=v;save();$("lk").value=v;render();doLookup()}}),
+      h("button",{type:"button",class:"btn",text:"同一家，只是更正統編",onclick:()=>{F.cid=v;save();hideWarn()}})))}
+function hideWarn(){const w=$("idWarn");w.hidden=true;w.replaceChildren()}
+function warnOn(){return !$("idWarn").hidden}
+function curBar(){const c=$("cur");if(!(F.name||F.taxId)){c.hidden=true;c.replaceChildren();return}c.hidden=false;
+  c.replaceChildren(h("span",{text:restored?"上次留下的客戶：":"目前客戶："}),h("b",{text:F.name||"（未填名稱）"}),F.taxId?h("span",{class:"note",text:"統編 "+F.taxId}):null,
+    h("button",{type:"button",class:"btn",text:"換客戶・清除",onclick:resetAll}))}
+function resetAll(){lkSeq++;F=blank();restored=false;save();buildForm();render();$("lk").value="";$("paste").value="";$("lkOut").replaceChildren();$("swNote").replaceChildren();hideWarn()}
 let tmr=0;function changed(){save();clearTimeout(tmr);tmr=setTimeout(render,120)}
 /* ---- results ---- */
 function conflictsFor(id){return DATA.conflicts.filter(c=>c.a===id||c.b===id)}
@@ -230,14 +270,20 @@ function render(){const R=results();const live=r=>r.s.r<=3;
   grp("條件待確認",g2.length+" 項・黃色標籤是還要問客戶的事",g2,true);
   grp("資格可能符合，但不在這次目標",g3.length+" 項",g3,false);
   grp("不符",g4.length+" 項・紅色標籤是原因",g4,false);
-  window.__R=R;pickNote()}
+  window.__R=R;pickNote();curBar()}
 function pickNote(){const n=(window.__R||[]).filter(r=>isPicked(r)).length;$("pickNote").textContent="建議單已勾選 "+n+" 項（打勾的計畫會印出來）"}
 function isPicked(r){return F.picked[r.p.id]!==undefined?F.picked[r.p.id]:!!r.def}
 /* ---- print ---- */
 function buildPrint(){const R=(window.__R||results()).filter(isPicked).sort(sortR);const pr=$("print");pr.replaceChildren();
   const g=F.goals.map(k=>DATA.goals[k]).join("、")||"未指定";
-  pr.append(h("div",{class:"k",text:"WEPREDICT 補助建議單・"+roc(today())+"・資料版本 "+DATA.version+"（"+roc(DATA.asOf)+"）"}),h("h1",{text:(F.name||"（未填公司名稱）")+" 補助建議"}),
+  if(warnOn())pr.append(h("p",{class:"stop",text:"⚠ 統編與表單其他資料可能不是同一家公司，這份建議單未經確認，請勿交付客戶。"}));
+  pr.append(h("div",{class:"k",text:"WEPREDICT 補助建議單・"+roc(today())+"・工具 "+TOOL+"・資料版本 "+DATA.version+"（"+roc(DATA.asOf)+"）"}),h("h1",{text:(F.name||"（未填公司名稱）")+" 補助建議"}),
     h("p",{class:"k",text:[F.taxId?"統編 "+F.taxId:"",F.city,F.capital?"資本額 "+F.capital+" 萬":"",F.emp?"員工 "+F.emp+" 人":"","目標："+g].filter(Boolean).join("｜")}));
+  const yn={y:"是",n:"否"},ALLQ=QS.concat(BQ),ind=$("industry"),indTxt=F.industry?ind.options[ind.selectedIndex].text:"未選";
+  const done=ALLQ.filter(([k])=>F.a[k]).map(([k,l])=>l+"："+yn[F.a[k]]),todo=ALLQ.filter(([k])=>!F.a[k]).map(([,l])=>l);
+  pr.append(h("div",{class:"pb cols"},h("h3",{text:"本建議依據的公司條件"}),h("div",{class:"k",text:["主要產業："+indTxt,F.year?"設立 "+F.year:"",F.stores?"據點 "+F.stores:""].filter(Boolean).join("｜")}),
+    done.length?h("ul",null,done.map(x=>h("li",{text:x}))):null,todo.length?h("div",{class:"k",text:"其餘 "+todo.length+" 項未回答，視為不確定；與勾選計畫有關的列在最後「送件前要確認的事」。"}):null,
+    h("div",{class:"k",text:"以上條件如與實際不符，資格結果會不同，請告知顧問更正。"})));
   if(!R.length)pr.append(h("p",{text:"未勾選任何計畫。"}));
   R.forEach((r,i)=>{const p=r.p;const b=h("div",{class:"pb"},h("h3",{text:(i+1)+". "+p.name+"（"+p.tier+" 級）"}),h("div",{class:"k",text:p.agency+"｜"+p.amountShort+"｜"+r.s.t}));
     const li=(t,a)=>{a=a.filter(Boolean);if(a.length)b.append(h("div",{class:"k",text:t}),h("ul",null,a.map(x=>h("li",{text:x}))))};
@@ -248,11 +294,11 @@ function buildPrint(){const R=(window.__R||results()).filter(isPicked).sort(sort
   if(ask.size)pr.append(h("div",{class:"pb"},h("h3",{text:"送件前要確認的事"}),h("ul",null,[...ask].map(x=>h("li",{text:x})))));
   if(F.past||F.memo)pr.append(h("div",{class:"pb"},h("h3",{text:"備註"}),F.past?h("p",{text:"近 5 年補助："+F.past}):null,F.memo?h("p",{text:F.memo}):null));
   pr.append(h("p",{class:"k",text:"本建議依公開資料與填答內容整理，實際資格與核定以主管機關審查為準；送件前請以最新公告為準。A 級＝已讀官方須知；B 級＝官方摘要或報導；C 級＝未查證。"}))}
-$("printBtn").addEventListener("click",()=>{buildPrint();window.print()});
+$("printBtn").addEventListener("click",()=>{if(warnOn()){const w=$("idWarn");w.classList.add("flash");if(w.scrollIntoView)w.scrollIntoView({block:"center"});return}buildPrint();window.print()});
 window.addEventListener("beforeprint",buildPrint);
-$("reset").addEventListener("click",()=>{F=blank();save();buildForm();render()});
+$("reset").addEventListener("click",resetAll);
 /* ---- header ---- */
-$("asof").textContent="資料版本 "+DATA.version+"・"+roc(DATA.asOf)+"・"+DATA.programs.length+" 項計畫";$("ver").textContent=DATA.version+"（"+roc(DATA.asOf)+"）";
+$("asof").textContent="工具 "+TOOL+"・資料版本 "+DATA.version+"・"+roc(DATA.asOf)+"・"+DATA.programs.length+" 項計畫";$("ver").textContent=DATA.version+"（"+roc(DATA.asOf)+"）・工具 "+TOOL;
 const up=DATA.programs.map(p=>({p,s:status(p)})).filter(x=>x.s.r===0).sort((a,b)=>a.s.d-b.s.d);
 const u=$("urgent");if(up.length){u.append(h("b",{text:"近期截止："}),up.map(x=>x.p.short+" "+roc(x.p.closeDate)).join("、"))}else u.remove();
 
@@ -266,23 +312,26 @@ let lkSeq=0;
 function lkMsg(cls,parts){const o=$("lkOut");o.replaceChildren(h("div",{class:cls},parts))}
 function manualLink(v){const u=/^\d{8}$/.test(v)?"https://twincn.com/item.aspx?no="+v:"https://twincn.com/Lq.aspx?q="+encodeURIComponent(v);return h("a",{href:u,target:"_blank",rel:"noopener noreferrer",text:"改到台灣公司網手動查（資本額、工廠、出進口都在這頁）"})}
 function setVal(id,v){if(v==null||v==="")return;F[id]=String(v);$(id).value=F[id]}
+function applyRelay(j,cid,hint){setVal("name",j.name);setVal("taxId",cid);
+  const addr=j.addr||j.address||(hint&&hint.addr)||"";const c=cityOf(addr);if(c)setVal("city",c);
+  const cap=j.paidIn||j.capital;if(cap)setVal("capital",Math.round(Number(cap)/10000));
+  const yr=rocYear(j.setup||j.setupDate);if(yr)setVal("year",yr);
+  const items=(j.items||[]).filter(x=>x&&x.code);const hasC=items.some(x=>/^C/.test(x.code));
+  if(items.length)F.a.ccode=hasC?"y":"n";
+  if(hasC&&!F.industry)setVal("industry","mfg");
+  if(items.some(x=>/^I301/.test(x.code))&&!F.industry)setVal("industry","info");
+  const filled=["公司名稱","統編"].concat(c?["縣市"]:[]).concat(cap?["資本額"]:[]).concat(yr?["設立年"]:[]).concat(items.length?[hasC?"C 類代碼→製造業":"所營事業無 C 類代碼"]:[]);
+  return{c,items,filled}}
 function lookupId(id,hint){const my=++lkSeq;lkMsg("",["查詢統編 "+id+"…"]);
   relay("id="+encodeURIComponent(id)).then(j=>{if(my!==lkSeq)return;
     if(!j.found){lkMsg("err",["查無統編 "+id+" 的公司登記。行號（商業登記）查不到。",h("br"),manualLink(id)]);return}
-    setVal("name",j.name);setVal("taxId",j.id||id);
-    const addr=j.addr||j.address||(hint&&hint.addr)||"";const c=cityOf(addr);if(c)setVal("city",c);
-    const cap=j.paidIn||j.capital;if(cap)setVal("capital",Math.round(Number(cap)/10000));
-    const yr=rocYear(j.setup||j.setupDate);if(yr)setVal("year",yr);
-    const items=(j.items||[]).filter(x=>x&&x.code);const hasC=items.some(x=>/^C/.test(x.code));
-    if(hasC){F.a.ccode="y";if(!F.industry)setVal("industry","mfg")}
-    if(items.some(x=>/^I301/.test(x.code))&&!F.industry)setVal("industry","info");
-    if(!c&&j.name)relay("q="+encodeURIComponent(j.name)).then(k=>{const r=(k.list||[]).find(x=>x.id===(j.id||id));const cc=r&&cityOf(r.addr);if(cc&&my===lkSeq){setVal("city",cc);save();render();const n=$("lkOut").querySelector(".ok div");if(n)n.textContent+="、縣市"}}).catch(()=>{});
-    save();$("qs").replaceChildren(...QS.map(([k,l,hh])=>seg(F.a,k,l,hh)));render();
-    const filled=["公司名稱","統編"].concat(c?["縣市"]:[]).concat(cap?["資本額"]:[]).concat(yr?["設立年"]:[]).concat(hasC?["C 類代碼→製造業"]:[]);
+    const cid=j.id||id;let info;bindCompany(cid,j.name,()=>{info=applyRelay(j,cid,hint)});
+    const c=info.c,items=info.items;
+    if(!c&&j.name)relay("q="+encodeURIComponent(j.name)).then(k=>{const r=(k.list||[]).find(x=>x.id===cid);const cc=r&&cityOf(r.addr);if(cc&&my===lkSeq){setVal("city",cc);save();render();const n=$("lkOut").querySelector(".ok div");if(n)n.textContent+="、縣市"}}).catch(()=>{});
     const rec=j.record&&j.record.state&&j.record.state!=="error"?h("div",{text:"19+1 輔導團申請紀錄："+(j.record.label||j.record.state)}):null;
-    lkMsg("ok",[h("b",{text:(j.name||"")+"（"+(j.status||"")+"）"}),h("div",{text:"已帶入："+filled.join("、")}),
+    lkMsg("ok",[h("b",{text:(j.name||"")+"（"+(j.status||"")+"）"}),h("div",{text:"已帶入："+info.filled.join("、")}),
       items.length?h("details",null,h("summary",{text:"所營事業代碼 "+items.length+" 項"}),h("ul",null,items.map(x=>h("li",{text:x.code+" "+(x.name||"")})))):h("div",{class:"note",text:"所營事業不是代碼格式，C 類代碼請自行判斷"}),
-      rec,h("div",{class:"note",text:"要補資本額、設立年、工廠、出進口、稅籍："}),manualLink(j.id||id),h("span",{class:"note",text:"，整頁複製後貼到下方"})])
+      rec,h("div",{class:"note",text:"要補資本額、設立年、工廠、出進口、稅籍："}),manualLink(cid),h("span",{class:"note",text:"，整頁複製後貼到下方"})])
   }).catch(()=>{if(my===lkSeq)lkMsg("err",["自動查詢暫時連不上，請用下方台灣公司網複製貼上。",h("br"),manualLink($("lk").value.trim())])})}
 function searchName(name){const my=++lkSeq;lkMsg("",["搜尋「"+name+"」…"]);
   relay("q="+encodeURIComponent(name)).then(j=>{if(my!==lkSeq)return;const rows=j.list||[];
@@ -303,7 +352,9 @@ function parseTw(s){s=s.replace(/\r/g,"");const g=re=>{const m=re.exec(s);return
   R.imp=g(/進口資格\s*(有|無)/);R.exp=g(/出口資格\s*(有|無)/);
   R.tax=[...(g(/財稅營業項目\s*([\s\S]*?)\n\s*\n/)||"").matchAll(/\((\d{6})\)/g)].map(m=>m[1]);
   return R}
-function applyTw(R){const got=[];
+function applyTw(R){let got=[];bindCompany(R.taxId,R.name,()=>{got=fillTw(R)});
+  showTw(R,got)}
+function fillTw(R){const got=[];
   if(R.name){setVal("name",R.name);got.push("名稱")}if(R.taxId){setVal("taxId",R.taxId);got.push("統編")}
   const c=cityOf(R.addr);if(c){setVal("city",c);got.push("縣市")}
   if(R.capital){setVal("capital",Math.round(+R.capital/10000));got.push("資本額")}if(R.year){setVal("year",R.year);got.push("設立年")}
@@ -312,14 +363,15 @@ function applyTw(R){const got=[];
   if(R.imp||R.exp){F.a.ie=(R.imp==="有"||R.exp==="有")?"y":"n";got.push("出進口")}
   if(R.tax.length){const two=R.tax.map(x=>+x.slice(0,2));F.a.taxmfg=two.some(n=>n>=8&&n<=34)?"y":"n";F.a.svcTax=two.some(n=>n>=45&&n<=96)?"y":"n";got.push("稅籍行業")}
   if(R.name){F.a.is_branch=/分公司$/.test(R.name)?"y":"n"}
-  save();$("qs").replaceChildren(...QS.map(([k,l,hh])=>seg(F.a,k,l,hh)));$("bqs").replaceChildren(...BQ.map(([k,l,hh])=>seg(F.a,k,l,hh)));render();
+  return got}
+function showTw(R,got){
   const det=[R.codes.length?"所營事業代碼："+R.codes.join("、"):"",R.tax.length?"稅籍行業代號："+R.tax.join("、"):"",R.factory?"登記工廠："+(R.factory==="y"?"有":"無"):"",(R.imp||R.exp)?"進口 "+(R.imp||"—")+"／出口 "+(R.exp||"—"):""].filter(Boolean);
   lkMsg(got.length?"ok":"err",got.length?[h("b",{text:(R.name||"")+" 已帶入："}),got.join("、"),h("ul",null,det.map(x=>h("li",{text:x}))),h("div",{class:"note",text:"關稅影響、陸資、淨值、近年補助仍要問客戶。稅籍：行業代號 08–34 視為製造業、45–96 視為服務業，屬自動判讀，請再確認。"})]:["沒有讀到公司資料，請確認貼的是台灣公司網的公司頁（不是搜尋結果頁）。"])}
 $("paste").addEventListener("paste",()=>setTimeout(()=>{applyTw(parseTw($("paste").value));$("paste").value=""},0));
 $("paste").addEventListener("change",()=>{if($("paste").value.trim()){applyTw(parseTw($("paste").value));$("paste").value=""}});
 $("lkBtn").addEventListener("click",doLookup);$("lk").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();doLookup()}});
 
-buildForm();render();
+buildForm();bindFields();render();
 })();
 </script>
 
