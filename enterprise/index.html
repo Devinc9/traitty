@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOD × WePredict｜企業智慧經營解決方案</title>
+<meta name="description" content="從人才管理、智慧營運到顧客服務，結合 AI、數據與專業顧問，協助企業找到適合的改善方案。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YOD × WePredict｜企業智慧經營解決方案">
+<meta property="og:description" content="從人才管理、智慧營運到顧客服務，結合 AI、數據與專業顧問，協助企業找到適合的改善方案。">
+<!-- og:url / og:image：正式部署路徑與素材確認後再加入 -->
+<meta name="theme-color" content="#132842">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23132842%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   YOD × WePredict 企業客戶版 v1.1 — Design tokens
+   ========================================================= */
+:root{
+  --brand:#172D49; --brand-2:#22406A; --navy:#132842; --navy-2:#0F2440; --navy-3:#0D1E33;
+  --surface:#F5F7FB; --white:#fff; --text:#1B2636; --text-2:#45566C; --muted:#53647A;
+  --border:#D9E2ED; --border-soft:#E3E9F2; --border-strong:#BFCCDC;
+  --talent:#5474C5; --talent-ink:#3D5BAA; --talent-soft:#EEF2FB; --talent-light:#B9C9F2; --talent-ring:#8FA7E6;
+  --ops:#278B91; --ops-ink:#1D6E73; --ops-soft:#E8F4F4; --ops-light:#A5DDE0; --ops-ring:#6FC2C7;
+  --customer:#B65C87; --customer-ink:#954369; --customer-soft:#F8EEF3; --customer-light:#F0C3D9; --customer-ring:#E09BBE;
+  --safety:#4D8B68; --safety-ink:#376A4E; --safety-soft:#EBF4EE; --safety-light:#B5DDC4; --safety-ring:#8CC6A3;
+  --tf:#AE8548; --tf-ink:#7F5F2C; --tf-soft:#F7F1E7; --tf-light:#EBD2A6; --tf-ring:#D9B57C;
+  --line:#047A3A; --line-dark:#03662F;
+  --font:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --hdr:72px; --subnav:58px; --maxw:1280px; --pad:48px; --sec:96px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --e1:0 0 0 1px rgba(23,45,73,.07),0 1px 2px rgba(23,45,73,.06);
+}
+@media (max-width:1023px){:root{--pad:32px;--sec:80px}}
+@media (max-width:767px){:root{--pad:20px;--sec:56px;--hdr:60px;--subnav:54px}}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--text);background:#fff;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (max-width:767px){body{font-size:16px}}
+img,svg{max-width:100%}
+a{color:var(--brand)} a:hover{color:var(--brand-2)}
+p{margin:0 0 1em;text-wrap:pretty}
+h1,h2,h3,h4,h5{margin:0;line-height:1.3;color:var(--brand);font-weight:700;text-wrap:balance}
+ul,ol,dl,dd{margin:0;padding:0}
+button{font:inherit;color:inherit}
+svg.i{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #2F6BDB;outline-offset:3px;border-radius:8px}
+.dk :focus-visible{outline-color:#8DB4FF}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:300;background:#fff;color:var(--brand);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:var(--sec) 0;scroll-margin-top:var(--hdr)}
+.bg-surface{background:var(--surface)}
+.h2{font-size:clamp(26px,1.6vw + 14px,36px)}
+.lede{font-size:18px;color:var(--muted);max-width:44em;margin:0}
+@media (max-width:767px){.lede{font-size:16px}}
+.sec-head{margin-bottom:36px}
+.sec-head .h2{margin-bottom:12px}
+.note{font-size:13px;color:#5E6C80;line-height:1.5}
+.dk .note{color:#9FB0C6}
+html:not(.js) .js-only{display:none!important}
+[hidden]{display:none!important}
+html:not(.js) .pers-panel[hidden]{display:block!important}
+html:not(.js) .chat-log[hidden]{display:flex!important}
+.dk .svc :focus-visible,.dk .agent-panel :focus-visible,.dk .agent-msg :focus-visible{outline-color:#2F6BDB}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease),background-color .18s,border-color .18s,color .18s}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px) scale(.98)}
+.btn svg.i{width:18px;height:18px}
+.btn--sm{min-height:44px;padding:10px 16px;font-size:15px}
+.btn--lg{min-height:52px;padding:14px 26px;font-size:17px}
+.btn--block{width:100%}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff} .btn--primary:hover{background:var(--brand-2);color:#fff}
+.btn--ghost{background:#fff;border-color:var(--border-strong);color:var(--brand)} .btn--ghost:hover{border-color:var(--brand)}
+.btn--light{background:#fff;border-color:#fff;color:var(--brand)} .btn--light:hover{background:#E9EEF6;color:var(--brand)}
+.btn--outline-light{background:transparent;border-color:rgba(255,255,255,.5);color:#fff} .btn--outline-light:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06)}
+.btn--line{background:var(--line);border-color:var(--line);color:#fff} .btn--line:hover{background:var(--line-dark);color:#fff}
+.link-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;color:var(--brand);text-underline-offset:4px}
+.link-more small{font-size:13px;font-weight:500;color:var(--muted)}
+.link-more svg.i{width:15px;height:15px}
+
+/* ---------- header (glass) ---------- */
+.hdr{position:sticky;top:0;z-index:100;height:var(--hdr);background:var(--navy);color:#fff}
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(19,40,66,.88);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hdr{background:transparent}}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.25;color:#fff;text-decoration:none}
+.brand:hover{color:#fff}
+.brand b{font-size:18px}
+.brand small{font-size:13px;color:#A9B9CF}
+.nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#DCE5F0;text-decoration:none;font-size:15px}
+.nav a:not(.btn):hover{background:rgba(255,255,255,.06);color:#fff}
+.nav .btn{margin-left:10px}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);cursor:pointer;align-items:center;justify-content:center;color:#fff}
+.menu-btn svg.i{width:22px;height:22px}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.menu-btn[aria-expanded="true"] .i-menu{display:none}
+@media (max-width:959px){
+  .brand small{display:none}
+  .js .menu-btn{display:inline-flex}
+  .js .nav{display:none;position:absolute;left:0;right:0;top:var(--hdr);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px;background:rgba(19,40,66,.97);box-shadow:0 24px 40px -20px rgba(0,0,0,.5);max-height:calc(100dvh - var(--hdr));overflow:auto}
+  .js .nav.open{display:flex}
+  .js .nav a:not(.btn){min-height:52px;font-size:17px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:0}
+  .js .nav .btn{margin:14px 0 0}
+  html:not(.js) .hdr{height:auto} html:not(.js) .hdr .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  html:not(.js) .nav{flex-wrap:wrap;margin-left:0}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;scroll-margin-top:var(--hdr)}
+.hero-grid-bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 25%,transparent 75%)}
+.hero-glow{position:absolute;right:4%;top:4%;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(84,116,197,.30),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;padding-top:64px;padding-bottom:56px}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;margin-bottom:48px}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.16em;color:#8FA6C4}
+.brand-pill{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.12);margin-bottom:26px;font-weight:700;font-size:15px}
+.brand-pill .dots{display:inline-flex;gap:4px;padding:6px 8px;background:rgba(0,0,0,.18);border-radius:999px}
+.brand-pill .dots i{width:7px;height:7px;border-radius:50%;display:block}
+.brand-pill .x{color:#8FA6C4;font-weight:400}
+.hero h1{color:#fff;font-size:clamp(34px,3.2vw + 12px,58px);line-height:1.22;font-weight:900;letter-spacing:.01em;margin-bottom:24px}
+.hero h1 span{display:block}
+.hero-sub{font-size:19px;line-height:1.85;color:#C3D0E0;max-width:30em;margin:0 0 36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.hero-note{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:#A9B9CF}
+.hero-note svg.i{width:18px;height:18px;color:var(--ops-ring)}
+@media (max-width:1100px){.hero-main{grid-template-columns:1fr}.gal{max-width:480px}}
+@media (max-width:767px){
+  .hero .wrap{padding-top:36px;padding-bottom:40px}
+  .hero-main{margin-bottom:32px}
+  .hero-sub{font-size:16px;margin-bottom:24px}
+  .hero-cta{flex-direction:column}
+  .gal-wrap{display:none}
+  .hero-glow{right:-180px;top:-120px;width:460px;height:460px}
+}
+/* galaxy */
+.gal{position:relative;width:100%;max-width:540px;aspect-ratio:56/54;margin:0 auto}
+.gal>svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit{transform-origin:50% 50%;animation:spin 140s linear infinite}
+.gal:hover .orbit,.gal:focus-within .orbit{animation-play-state:paused}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 12px rgba(143,167,230,.12),0 0 60px rgba(143,167,230,.35)}
+.core b{font-size:clamp(15px,1.4vw,20px);font-weight:900;line-height:1.3}
+.core small{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.node{position:absolute;transform:translate(-50%,-50%);width:15.7%;aspect-ratio:1;text-decoration:none;transition:transform .25s var(--ease)}
+.node .dot{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:box-shadow .25s}
+.node .dot svg.i{width:42%;height:42%;stroke-width:1.7}
+.node .lbl{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);white-space:nowrap;font-size:17px;font-weight:700}
+.node.top .lbl{top:auto;bottom:calc(100% + 8px)}
+.node:hover,.node:focus-visible{transform:translate(-50%,-50%) scale(1.06)}
+.node:hover .dot,.node:focus-visible .dot{box-shadow:0 0 0 7px rgba(255,255,255,.07),0 0 34px rgba(143,180,255,.45)}
+/* theme cards */
+.tcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:18px 18px 20px;border-radius:16px;text-decoration:none;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.09);transition:background-color .2s,transform .2s var(--ease)}
+.tcard:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.tcard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ring)}
+.tcard .t{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px}
+.tcard .t svg.i{width:20px;height:20px;color:var(--light)}
+.tcard .d{color:#B7C7DA;font-size:14px;line-height:1.6}
+.tcard .n{color:var(--light);font-size:13px;font-weight:600;margin-top:4px}
+@media (max-width:1023px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}.tcard:last-child{grid-column:1/-1}}
+@media (max-width:767px){.tcards{gap:8px}.tcard{padding:14px}.tcard .t{font-size:15px}.tcard .d{display:none}}
+/* hero entrance (content visible by default; animation only adds motion) */
+.in1{animation:up .5s var(--ease) both}.in2{animation:up .5s .08s var(--ease) both}.in3{animation:up .5s .16s var(--ease) both}.in4{animation:up .5s .24s var(--ease) both}
+.inc{animation:pop .6s .2s var(--ease) both}.nin{animation:op .5s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+@keyframes op{from{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.fade{animation:fade .24s var(--ease) both}
+
+/* theme color binding */
+[data-theme="talent"]{--c:var(--talent);--ink:var(--talent-ink);--soft:var(--talent-soft);--light:var(--talent-light);--ring:var(--talent-ring)}
+[data-theme="ops"]{--c:var(--ops);--ink:var(--ops-ink);--soft:var(--ops-soft);--light:var(--ops-light);--ring:var(--ops-ring)}
+[data-theme="customer"]{--c:var(--customer);--ink:var(--customer-ink);--soft:var(--customer-soft);--light:var(--customer-light);--ring:var(--customer-ring)}
+[data-theme="safety"]{--c:var(--safety);--ink:var(--safety-ink);--soft:var(--safety-soft);--light:var(--safety-light);--ring:var(--safety-ring)}
+[data-theme="transformation"]{--c:var(--tf);--ink:var(--tf-ink);--soft:var(--tf-soft);--light:var(--tf-light);--ring:var(--tf-ring)}
+
+/* ---------- needs explorer ---------- */
+.needs-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+.needs-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.needs-top p{margin:0;font-size:15px;color:var(--muted)}
+.clear-btn{min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--border);color:var(--muted);font-size:14px;cursor:pointer}
+.clear-btn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.clear-btn:disabled{opacity:.5;cursor:not-allowed}
+.need-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.need-btn{width:100%;height:100%;display:flex;align-items:flex-start;gap:10px;min-height:84px;padding:14px;border-radius:14px;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--border);font-size:16px;font-weight:700;color:var(--brand);line-height:1.45;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.need-btn:hover{border-color:#8FA2BC}
+.need-btn .chk{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;margin-top:1px;background:#fff;border:1.5px solid #7D8DA3;transition:background-color .12s}
+.need-btn .chk svg.i{width:14px;height:14px;stroke:#fff;stroke-width:3;opacity:0;transform:scale(.6);transition:opacity .12s,transform .12s}
+.need-btn .th{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.need-btn[aria-pressed="true"]{background:var(--talent-soft);border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,45,73,.08)}
+.need-btn[aria-pressed="true"] .chk{background:var(--brand);border-color:var(--brand)}
+.need-btn[aria-pressed="true"] .chk svg.i{opacity:1;transform:none}
+.rec-panel{position:sticky;top:calc(var(--hdr) + 20px);background:var(--surface);border-radius:20px;padding:26px;box-shadow:var(--e1);scroll-margin-top:calc(var(--hdr) + 12px)}
+.rec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:4px}
+.rec-head h3{font-size:19px}
+.rec-count{font-size:14.5px;color:var(--muted)}
+.rec-count b{font-size:22px;color:var(--brand);font-variant-numeric:tabular-nums;margin:0 2px}
+.skel{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}
+.skel span{height:10px;border-radius:5px;background:#E3E9F2;display:block}
+.rec-empty p{color:var(--text-2);font-size:15.5px;margin:0 0 14px}
+.rec-list{list-style:none;max-height:430px;overflow:auto;margin-right:-8px;padding-right:8px}
+.rec-item{display:grid;grid-template-columns:4px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-soft)}
+.rec-item .bar{border-radius:4px;background:var(--c)}
+.rec-item h4{font-size:16.5px}
+.rec-item h4 small{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.rec-item .lead{font-size:15px;margin:2px 0 6px}
+.rec-why{list-style:none}
+.rec-why li{font-size:14px;color:var(--muted);line-height:1.6}
+.rec-why b{color:var(--text)}
+.rec-go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border-strong)}
+.summary{margin-top:16px}
+.summary label{display:block;font-size:14px;font-weight:700;color:var(--brand);margin-bottom:6px}
+.summary textarea{width:100%;min-height:170px;resize:vertical;font:inherit;font-size:14.5px;line-height:1.7;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.summary-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.summary-tip{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.copy-fallback{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--customer-ink)}
+.jump-recs{display:none}
+@media (max-width:1023px){.needs-grid{grid-template-columns:1fr}.rec-panel{position:static}.rec-list{max-height:none;overflow:visible}.jump-recs:not([hidden]){display:flex;margin-top:14px}}
+@media (max-width:767px){.need-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.need-btn{min-height:68px;padding:12px 10px;font-size:15px}.need-btn .th{display:none}.rec-panel{padding:20px}}
+
+/* ---------- solutions ---------- */
+.sol-head{padding:88px 0 36px}
+@media (max-width:767px){.sol-head{padding:48px 0 24px}}
+.subnav{position:sticky;top:var(--hdr);z-index:60;background:#fff;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
+.subnav ul{list-style:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.subnav ul::-webkit-scrollbar{display:none}
+.subnav a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid transparent;text-decoration:none;font-size:15px;font-weight:600;color:var(--text-2)}
+.subnav a i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block}
+.subnav a:hover{background:var(--surface);color:var(--brand)}
+.subnav a[aria-current="true"]{background:var(--surface);border-color:var(--border);color:var(--brand)}
+.theme{padding:var(--sec) 0;scroll-margin-top:calc(var(--hdr) + var(--subnav))}
+.theme.talent{background:var(--talent-soft)} .theme.customer{background:var(--customer-soft)} .theme.safety{background:var(--safety-soft)} .theme.transformation{background:var(--tf-soft)}
+.theme.ops{background:var(--navy-2);color:#fff}
+.theme-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:end;margin-bottom:40px}
+.theme-label{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.theme-label i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block}
+.theme-head h3{font-size:clamp(26px,1.4vw + 14px,34px)}
+.theme-head p{margin:0;font-size:17px;color:var(--text-2)}
+.ops .theme-label{color:var(--ops-light)} .ops .theme-head h3{color:#fff} .ops .theme-head p{color:#B7C7DA}
+@media (max-width:899px){.theme-head{grid-template-columns:1fr;gap:10px;margin-bottom:24px}.theme-head p{font-size:15.5px}}
+
+/* service cards */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+@media (max-width:899px){.svc-grid{grid-template-columns:1fr;gap:14px}}
+.svc{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--text);border-radius:20px;overflow:hidden;box-shadow:var(--e1);scroll-margin-top:calc(var(--hdr) + var(--subnav) + 16px);transition:transform .22s var(--ease)}
+.svc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 22px 44px -22px rgba(23,45,73,.34);opacity:0;transition:opacity .22s;pointer-events:none}
+@media (hover:hover){.svc:hover{transform:translateY(-3px)}.svc:hover::after{opacity:1}}
+.svc.is-open{grid-column:1/-1}
+.svc.is-target{animation:pulse 1.4s var(--ease) 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,107,219,.45)}100%{box-shadow:0 0 0 14px rgba(47,107,219,0)}}
+.vig{background:#F8FAFD;border-bottom:1px solid var(--border-soft);padding:20px 22px 16px;min-height:256px;display:flex;flex-direction:column}
+.vig .vt{display:block;font-size:15px;color:var(--brand);font-weight:700;margin-bottom:12px}
+.vig .vs{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.vig .cap{margin-top:auto;padding-top:10px;text-align:right}
+@media (max-width:899px){.vig{min-height:0}}
+.svc-body{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;padding:24px 28px 26px}
+@media (max-width:767px){.svc-body{padding:20px}}
+.svc-scene{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #EEF2F7;width:100%;font-size:15px;line-height:1.6;color:var(--text-2)}
+.svc-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.svc-ico{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
+.svc-ico svg.i{width:22px;height:22px}
+.svc-title h4{font-size:21px;line-height:1.35}
+.svc-title .sub{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.svc-lead{margin:0 0 12px;font-size:17.5px;font-weight:700;line-height:1.6}
+.svc-body .grow{flex:1 1 auto}
+@media (max-width:767px){.svc-title h4{font-size:19px}.svc-lead{font-size:16px}}
+.svc-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;font-weight:700;font-size:15px;background:var(--surface);color:var(--brand);border:1.5px solid var(--border);cursor:pointer;transition:background-color .18s,border-color .18s,color .18s}
+.svc-toggle:hover{border-color:var(--brand)}
+.svc-toggle svg.i{width:16px;height:16px;stroke-width:2;transition:transform .25s var(--ease)}
+.svc-toggle[aria-expanded="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.svc-toggle[aria-expanded="true"] svg.i{transform:rotate(180deg)}
+.svc-detail{border-top:1px solid var(--border-soft);padding:24px 28px 28px;background:#FAFBFD}
+.js .svc:not(.is-open) .svc-detail{display:none}
+.svc.is-open .svc-detail{animation:fade .24s var(--ease) both}
+.svc-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px 32px}
+.svc-detail dt{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.svc-detail dd{font-size:15.5px;line-height:1.75}
+.svc-detail dd.ex{background:#fff;border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px}
+.svc-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.add-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;background:#fff;color:var(--brand);border:1.5px solid var(--border-strong);cursor:pointer;transition:background-color .18s,border-color .18s}
+.add-btn:hover{border-color:var(--brand)}
+.add-btn svg.i{width:16px;height:16px;stroke-width:2.4}
+.add-btn .on{display:none}
+.add-btn[aria-pressed="true"]{background:var(--talent-soft);border-color:var(--brand)}
+.add-btn[aria-pressed="true"] .on{display:inline}
+.add-btn[aria-pressed="true"] .off{display:none}
+@media (max-width:767px){.svc-detail{padding:20px}.svc-detail dl{grid-template-columns:1fr}}
+
+/* vignettes */
+.vlist{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.vrow{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:14.5px;line-height:1.5}
+.vnum{width:26px;height:26px;border-radius:50%;background:var(--talent-soft);color:var(--talent-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.vnum.on{background:var(--talent-ink);color:#fff}
+.vrow b{color:var(--brand)} .vrow span{color:var(--text-2)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchip{font-size:13.5px;font-weight:600;color:var(--talent-ink);background:var(--talent-soft);border-radius:999px;padding:4px 12px}
+.vflow{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr;gap:6px;align-items:center;margin-bottom:14px}
+.vflow .st{font-size:14px;font-weight:700;color:var(--brand);background:#fff;border:1px solid #DCE4F2;border-radius:10px;padding:8px 6px;text-align:center}
+.vflow svg.i{width:16px;height:16px;color:var(--talent-ring);stroke-width:2}
+.vout{font-size:14px;line-height:1.6;background:var(--talent-soft);border-radius:10px;padding:10px 12px;color:#3B4A60}
+.vout b{color:var(--talent-ink)}
+.vba{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;align-items:center;font-size:13.5px;line-height:1.5}
+.vba span:first-child{background:#fff;border:1px solid var(--border-soft);border-radius:10px;padding:7px 10px;color:var(--muted)}
+.vba span:last-child{background:var(--talent-soft);border-radius:10px;padding:7px 10px;color:var(--talent-ink);font-weight:700}
+.vba svg.i{width:16px;height:16px;color:var(--talent-ink);stroke-width:2}
+.pers-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pers-top .vt{margin:0}
+.seg{display:inline-flex;background:var(--talent-soft);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:44px;min-width:64px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--talent-ink);font-weight:700;font-size:14px;cursor:pointer;transition:background-color .15s,color .15s}
+.seg button[aria-selected="true"]{background:var(--talent-ink);color:#fff}
+.pers-panel .pref{font-size:14px;color:var(--muted);margin:0 0 8px}
+.pers-panel .pref b{color:var(--talent-ink)}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.check-list li{display:flex;gap:8px;align-items:center;font-size:15px}
+.check-list svg.i{width:18px;height:18px;color:var(--talent-ink)}
+.js .pers-panel[hidden]{display:none}
+html:not(.js) .pers-panel{margin-bottom:10px}
+html:not(.js) .pers-panel::before{content:attr(data-label);display:block;font-weight:700;font-size:14px;color:var(--brand)}
+@media (max-width:420px){.vflow{grid-template-columns:1fr 1fr;row-gap:8px}.vflow svg.i{display:none}.vba{grid-template-columns:1fr}.vba svg.i{transform:rotate(90deg);margin:0 auto}}
+
+/* compare */
+.compare{margin-top:24px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--e1)}
+.compare-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 24px}
+.compare-cap h4{font-size:18px}
+.compare-cap p{margin:0;font-size:14px;color:var(--muted)}
+.compare table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+.compare th,.compare td{text-align:left;padding:14px 24px;border-top:1px solid var(--border-soft);vertical-align:top}
+.compare thead th{background:var(--surface);font-size:13.5px;color:var(--muted);font-weight:600;padding:10px 24px}
+.compare tbody th a{color:var(--talent-ink);text-decoration:none;font-weight:700}
+.compare tbody th a:hover{text-decoration:underline}
+.compare tbody th small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+@media (max-width:767px){
+  .compare thead{display:none}
+  .compare table,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+  .compare tr{padding:14px 18px;border-top:1px solid var(--border-soft)}
+  .compare th,.compare td{padding:0;border:0}
+  .compare td{display:grid;grid-template-columns:5em 1fr;gap:8px;font-size:15px;margin-top:6px}
+  .compare td::before{content:attr(data-label);font-size:13px;color:var(--muted);font-weight:600;padding-top:2px}
+}
+
+/* ops demos (dark section) */
+.panel-dk{background:rgba(111,194,199,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(165,221,224,.16);border-radius:22px;padding:28px}
+@media (max-width:767px){.panel-dk{padding:18px}}
+.demo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.demo-head h4{font-size:21px;color:#fff;margin-bottom:4px}
+.demo-head p{margin:0;font-size:14.5px;color:#B7C7DA}
+@media (max-width:767px){.demo-head h4{font-size:18px}}
+.agent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+@media (max-width:899px){.agent{grid-template-columns:1fr}}
+.agent-msg{background:#fff;color:var(--text);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15.5px}
+.agent-msg .from{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ops-ink);margin-bottom:4px}
+.agent-msg .from svg.i{width:16px;height:16px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+.step{width:100%;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;text-align:left;min-height:54px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,opacity .2s}
+.step:hover{border-color:rgba(255,255,255,.35)}
+.step .k{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);color:#C7D4E4;font-variant-numeric:tabular-nums}
+.step b{display:block;font-size:15.5px;line-height:1.4}
+.step small{display:block;font-size:13px;color:#B7C7DA;line-height:1.4}
+.step.done .k{background:rgba(111,194,199,.25);color:var(--ops-light)}
+.step[aria-selected="true"]{background:#fff;border-color:#fff;color:var(--brand)}
+.step[aria-selected="true"] small{color:var(--muted)}
+.step[aria-selected="true"] .k{background:var(--ops-ink);color:#fff}
+.step.human[aria-selected="true"] .k{background:var(--talent-ink)}
+.agent-ctrl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.agent-ctrl .btn:disabled{opacity:.6;cursor:default;transform:none}
+.agent-panel{background:#fff;color:var(--text);border-radius:18px;padding:24px;min-height:340px}
+@media (max-width:899px){.agent-panel{min-height:0;padding:18px}}
+.ap{display:none}
+.ap.on{display:block;animation:fade .24s var(--ease) both}
+html:not(.js) .ap{display:block;margin-bottom:20px}
+.ap-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ap-head b{font-size:17px;color:var(--brand)}
+.actor{font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--ops-soft);color:var(--ops-ink)}
+.actor.human{background:var(--talent-soft);color:var(--talent-ink)}
+.ap p{margin:0 0 14px;font-size:15px;color:var(--text-2)}
+.mt{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--border-soft)}
+.mt th{text-align:left;padding:8px 10px;background:var(--surface);font-size:13px;color:var(--muted);font-weight:600}
+.mt td{padding:8px 10px;border-top:1px solid var(--border-soft)}
+.pend{display:inline-flex;font-size:13.5px;font-weight:700;color:var(--tf-ink);background:var(--tf-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ok{display:inline-flex;font-size:13.5px;font-weight:700;color:var(--ops-ink);background:var(--ops-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tick-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tick-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.tick-list svg.i{width:20px;height:20px;color:var(--ops-ink);margin-top:2px}
+.tick-list .box{width:20px;height:20px;border:1.5px solid #8FA2BC;border-radius:5px;flex:none;margin-top:3px}
+.tick-list .warn{color:var(--tf-ink)}
+.erp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:20px}
+@media (max-width:899px){.erp{grid-template-columns:1fr;gap:20px}}
+.erp-map{position:relative;width:100%;max-width:440px;aspect-ratio:100/78;margin:0 auto}
+.erp-map svg{position:absolute;inset:0;width:100%;height:100%}
+.erp-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;text-align:center;padding:8px;font-weight:700;font-size:15px;line-height:1.4;box-shadow:0 0 0 10px rgba(111,194,199,.12),0 0 40px rgba(111,194,199,.25)}
+.erp-core small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.erp-node{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;font-weight:700;font-size:15px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.28);cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.erp-node:hover{border-color:var(--ops-ring)}
+.erp-node[aria-pressed="true"]{background:var(--ops-ring);color:var(--navy-2);border-color:var(--ops-ring)}
+html:not(.js) .erp-node{cursor:default}
+.erp-info b.t{display:block;font-size:17px;color:#fff;margin-bottom:6px}
+.erp-info p{margin:0 0 12px;font-size:14.5px;color:#B7C7DA}
+.erp-out{min-height:84px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;font-size:15.5px;color:#E6EDF5}
+.erp-out b{color:var(--ops-light)}
+.erp-list{list-style:none;margin-top:12px;display:none;flex-direction:column;gap:6px;font-size:14.5px;color:#D5DEEA}
+html:not(.js) .erp-list{display:flex}
+@media (max-width:420px){.erp-node{font-size:14px;padding:0 12px}.erp-core{font-size:13.5px}}
+.ops-cards{margin-top:20px}
+.callout-dk{margin-top:16px;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#D5DEEA}
+.callout-dk svg.i{width:22px;height:22px;color:var(--ops-light);margin-top:3px}
+.callout-dk p{margin:0} .callout-dk b{color:#fff}
+
+/* customer */
+.cust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.cust-cards{display:flex;flex-direction:column;gap:14px}
+.chat-wrap{position:sticky;top:calc(var(--hdr) + var(--subnav) + 20px)}
+@media (max-width:899px){.cust{grid-template-columns:1fr}.chat-wrap{position:static;order:-1}}
+.chat{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(23,45,73,.07),0 30px 60px -36px rgba(149,67,105,.5)}
+.chat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid #F0E2EA}
+.chat-head .who{display:flex;align-items:center;gap:10px}
+.chat-head .av{width:36px;height:36px;border-radius:50%;background:var(--customer-soft);color:var(--customer-ink);display:grid;place-items:center}
+.chat-head .av svg.i{width:18px;height:18px}
+.chat-head h4{font-size:16px;line-height:1.4}
+.chat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 14px 0}
+.chat-tabs button{min-height:44px;border-radius:12px;font-weight:700;font-size:14px;background:var(--customer-soft);color:var(--customer-ink);border:1.5px solid var(--customer-soft);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.chat-tabs button:hover{border-color:var(--customer-ring)}
+.chat-tabs button[aria-selected="true"]{background:var(--customer-ink);color:#fff;border-color:var(--customer-ink)}
+.chat-log{padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:#FCF8FA;margin-top:12px;min-height:200px}
+.js .chat-log[hidden]{display:none}
+html:not(.js) .chat-log{margin-top:0;border-top:1px solid #F0E2EA}
+.chat-log::before{content:attr(data-label);font-size:13px;font-weight:700;color:var(--customer-ink)}
+.js .chat-log::before{display:none}
+.bub{max-width:86%;padding:10px 14px;font-size:15px;line-height:1.65;animation:fade .24s var(--ease) both}
+.bub small{display:block;font-size:13px;font-weight:600}
+.bub.u{align-self:flex-end;background:var(--brand);color:#fff;border-radius:16px 16px 5px 16px}
+.bub.u small{color:#C7D4E4}
+.bub.a{align-self:flex-start;background:#fff;border:1px solid #EBDCE4;border-radius:16px 16px 16px 5px;animation-delay:.14s}
+.bub.a small{color:var(--customer-ink)}
+.bub.a.hand{border-color:var(--customer-ring)}
+.chat-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px;border-top:1px solid #F0E2EA;font-size:13.5px;line-height:1.6}
+.chat-split div{border-radius:10px;padding:8px 12px}
+.chat-split div:first-child{background:var(--customer-soft)} .chat-split div:first-child b{color:var(--customer-ink)}
+.chat-split div:last-child{background:var(--surface)} .chat-split div:last-child b{color:var(--brand)}
+@media (max-width:520px){.chat-split{grid-template-columns:1fr}}
+
+/* safety */
+.safety-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:899px){.safety-grid{grid-template-columns:1fr;gap:14px}}
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--e1)}
+.tile .top{display:flex;justify-content:space-between;align-items:center}
+.tile .ic{width:48px;height:48px;border-radius:14px;background:var(--safety-soft);color:var(--safety-ink);display:grid;place-items:center}
+.tile .ic svg.i{width:24px;height:24px}
+.tile .no{font-weight:600;font-size:14px;color:var(--safety-ink);font-variant-numeric:tabular-nums}
+.tile b{font-size:18px;color:var(--brand)}
+@media (max-width:767px){.tiles{gap:10px}.tile{padding:16px}.tile b{font-size:16px}}
+.ex-box{margin-top:14px;background:rgba(255,255,255,.7);border:1px solid #CFE3D6;border-radius:16px;padding:14px 18px;font-size:15.5px;line-height:1.7}
+.ex-box b{color:var(--safety-ink)}
+
+/* transformation */
+.road{position:relative;margin-bottom:24px}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:44px;height:2px;background:repeating-linear-gradient(90deg,var(--tf) 0 8px,transparent 8px 16px)}
+.road ol{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.road li{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--e1)}
+.road .no{width:44px;height:44px;border-radius:50%;background:var(--tf-soft);border:2px solid var(--tf);color:var(--tf-ink);display:grid;place-items:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.road li:first-child .no{background:var(--tf-ink);color:#fff}
+.road .t{display:flex;align-items:center;gap:10px}
+.road .t svg.i{width:22px;height:22px;color:var(--tf-ink)}
+.road .t b{font-size:18px;color:var(--brand)}
+@media (max-width:899px){
+  .road::before{display:none}
+  .road ol{grid-template-columns:1fr;gap:10px}
+  .road li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:14px;padding:14px 16px}
+  .road .t b{font-size:16px}
+}
+
+/* industries */
+.ind-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+html:not(.js) .ind-tabs{display:none}
+.ind-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px 0 16px;border-radius:999px;font-weight:700;font-size:15.5px;background:#fff;color:var(--text-2);border:1.5px solid var(--border);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.ind-tabs button svg.i{width:20px;height:20px}
+.ind-tabs button:hover{border-color:#8FA2BC;color:var(--brand)}
+.ind-tabs button[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (max-width:767px){.ind-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ind-tabs button{padding:0 12px}}
+.ind-panel{background:#fff;border-radius:20px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.4fr);overflow:hidden;box-shadow:var(--e1)}
+.js .ind-panel:not(.on){display:none}
+html:not(.js) .ind-panel{margin-bottom:16px}
+.ind-col{padding:28px}
+.ind-col+.ind-col{border-left:1px solid var(--border-soft)}
+.ind-col .lb{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.ind-scene{display:flex;flex-direction:column;gap:14px}
+.ind-scene .ic{width:56px;height:56px;border-radius:14px;background:var(--surface);color:var(--brand);display:grid;place-items:center}
+.ind-scene .ic svg.i{width:30px;height:30px}
+.ind-scene h3{font-size:24px}
+.ind-scene .lb{margin:0}
+.ind-scene p{margin:0;font-size:16.5px}
+.combo{list-style:none;display:flex;flex-direction:column;gap:8px}
+.combo a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1px solid var(--border-soft);border-radius:12px;text-decoration:none;transition:border-color .15s,background-color .15s}
+.combo a:hover{border-color:var(--c);background:var(--soft)}
+.combo .k{display:block;font-size:13px;color:var(--muted)}
+.combo .v{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--brand)}
+.combo .v i{width:8px;height:8px;border-radius:50%;background:var(--c);display:block}
+.combo svg.i{width:18px;height:18px;color:var(--muted)}
+.ind-goal{background:var(--surface)}
+.ind-goal p{margin:0;font-size:17px;font-weight:700;color:var(--brand);line-height:1.7}
+.ind-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+@media (max-width:1023px){.ind-panel{grid-template-columns:1fr 1fr}.ind-goal{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--border-soft)}}
+@media (max-width:767px){.ind-panel{grid-template-columns:1fr}.ind-col{padding:20px}.ind-col+.ind-col{border-left:0;border-top:1px solid var(--border-soft)}}
+
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+.trust h3.sub{margin-top:16px;font-size:19px;font-weight:600;color:var(--muted)}
+.values{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.values li{background:#fff;border-radius:18px;padding:24px;box-shadow:var(--e1)}
+.values .ic{width:44px;height:44px;border-radius:12px;background:var(--surface);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.values .ic svg.i{width:22px;height:22px}
+.values h4{font-size:18px;margin-bottom:6px}
+.values p{margin:0;font-size:15.5px;color:var(--text-2)}
+@media (max-width:899px){.trust{grid-template-columns:1fr;gap:24px}}
+@media (max-width:600px){.values{grid-template-columns:1fr}}
+
+/* process + principles */
+.process{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.process li{padding-right:24px}
+.process .pn{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.process .pn b{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px;flex:none;font-variant-numeric:tabular-nums}
+.process .pn::after{content:"";flex:1;height:2px;background:var(--border)}
+.process li:last-child .pn::after{display:none}
+.process h3{font-size:19px;margin-bottom:8px}
+.process p{margin:0;font-size:15.5px;color:var(--muted)}
+@media (max-width:899px){
+  .process{grid-template-columns:1fr}
+  .process li{position:relative;padding:0 0 22px 60px}
+  .process .pn{position:absolute;left:0;top:0;margin:0}
+  .process .pn::after{display:none}
+  .process li:not(:last-child)::before{content:"";position:absolute;left:21px;top:48px;bottom:2px;width:2px;background:var(--border)}
+  .process h3{padding-top:8px;font-size:18px}
+}
+.principles{margin-top:44px;background:var(--surface);border-radius:20px;padding:28px 32px}
+.principles h3{font-size:20px;margin-bottom:18px}
+.principles ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.principles li{display:flex;gap:14px;align-items:flex-start}
+.principles .ic{width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(23,45,73,.08);color:var(--brand);display:grid;place-items:center;flex:none}
+.principles .ic svg.i{width:22px;height:22px}
+.principles h4{font-size:17px;margin-bottom:4px}
+.principles p{margin:0;font-size:15px;color:var(--text-2)}
+@media (max-width:899px){.principles{padding:20px}.principles ul{grid-template-columns:1fr;gap:16px}}
+.process-foot{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;border-radius:16px;background:#fff;box-shadow:var(--e1)}
+.process-foot p{margin:0;font-size:16px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+.faq-list{background:#fff;border-radius:20px;padding:4px 20px;box-shadow:var(--e1)}
+.faq-list details{border-bottom:1px solid var(--border-soft)}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:18px 4px;font-size:17.5px;font-weight:700;color:var(--brand)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list .pm{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;flex:none;transition:transform .25s,background-color .2s}
+.faq-list .pm svg.i{width:16px;height:16px;stroke-width:2}
+.faq-list details[open] .pm{transform:rotate(45deg);background:var(--surface)}
+.faq-list summary:hover .pm{border-color:var(--brand)}
+.faq-list .a{margin:0;padding:0 56px 20px 4px;font-size:16px;line-height:1.8}
+@media (max-width:899px){.faq{grid-template-columns:1fr;gap:16px}.faq-list summary{font-size:16px}.faq-list .a{padding-right:4px}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:112px 0}
+@media (max-width:767px){.contact{padding:56px 0}}
+.contact-glow{position:absolute;right:-160px;top:-200px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(84,116,197,.28),transparent 65%);pointer-events:none}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
+@media (max-width:899px){.contact .wrap{grid-template-columns:1fr;gap:24px}}
+.contact h2{color:#fff;margin-bottom:18px}
+.contact .body{margin:0;font-size:18px;color:#C3D0E0;max-width:34em}
+@media (max-width:767px){.contact .body{font-size:16px}}
+.glass-card{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,255,255,.12);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.glass-card .addr{text-align:center;font-size:14px;color:#B9C7DA}
+.contact-sum{border-top:1px solid rgba(255,255,255,.16);padding-top:12px;font-size:14.5px;color:#D5DEEA}
+.contact-sum b{color:#fff}
+.contact-sum .btn{margin-top:10px}
+
+/* footer, dock, toast */
+.site-footer{background:var(--navy-3);color:#B9C7DA;font-size:14.5px;padding:28px 0}
+.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 32px;flex-wrap:wrap}
+.site-footer p{margin:0} .site-footer b{color:#fff}
+.site-footer a{color:#DCE5F0;min-height:44px;display:inline-flex;align-items:center}
+.site-footer nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.dock{display:none}
+@media (max-width:767px){
+  .js .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 rgba(23,45,73,.08),0 -8px 24px -12px rgba(23,45,73,.18);transition:transform .25s var(--ease)}
+  .js .dock.hide{transform:translateY(110%)}
+  .dock .btn{min-height:46px;padding:10px 8px;font-size:15px}
+  .js .site-footer{padding-bottom:calc(28px + 72px + env(safe-area-inset-bottom))}
+}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:200;background:var(--brand);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 14px 30px -10px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;max-width:calc(100vw - 40px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg.i{width:18px;height:18px;color:var(--ops-light)}
+@media (max-width:767px){.toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .svc.is-target{outline:3px solid #2F6BDB}
+}
+@media print{.hdr,.subnav,.dock,.toast,.js-only{display:none!important}.js .svc .svc-detail,.js .ind-panel,.js .ap,.js .chat-log{display:block!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="hdr dk">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="YOD 宥定 × WePredict，回到頁首"><b>YOD 宥定 × WePredict</b><small>企業智慧經營解決方案</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg class="i i-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <nav class="nav" id="siteNav" aria-label="主要導覽"><a href="#solutions">解決方案</a><a href="#industries">產業應用</a><a href="#process">導入方式</a><a href="#faq">常見問題</a><a class="btn btn--light btn--sm" href="#contact">需求諮詢</a></nav>
+  </div>
+</header>
+<main id="main">
+<section id="home" class="hero dk" aria-labelledby="heroTitle">
+  <svg class="hero-grid-bg" aria-hidden="true"><defs><pattern id="g48" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#2A4870" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g48)"/></svg>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-main">
+      <div>
+        <p class="eyebrow in1" lang="en">ENTERPRISE INTELLIGENCE SOLUTIONS</p>
+        <div class="brand-pill in1"><span class="dots" aria-hidden="true"><i style="background:#8FA7E6"></i><i style="background:#6FC2C7"></i><i style="background:#E09BBE"></i><i style="background:#8CC6A3"></i><i style="background:#D9B57C"></i></span><span>YOD 宥定 <span class="x">×</span> WePredict</span></div>
+        <h1 id="heroTitle" class="in2"><span>讓人才發揮所長，</span><span>讓工作更有效率。</span></h1>
+        <p class="hero-sub in3">從人才管理、日常營運到顧客服務，我們結合 AI、數據與專業顧問服務，協助企業改善實際經營問題，讓每一次投入都能帶來有意義的改變。</p>
+        <div class="hero-cta in4"><a class="btn btn--light btn--lg" href="#needs">探索適合我的方案</a><a class="btn btn--outline-light btn--lg" href="#contact">預約需求諮詢</a></div>
+        <p class="hero-note in4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>從一項工作開始改善，依企業需求逐步擴展。</p>
+      </div>
+      <div class="gal-wrap"><div class="gal" role="group" aria-label="五大服務主題互聯示意圖，點選主題前往對應服務">
+  <svg viewBox="0 0 560 540" aria-hidden="true"><circle cx="280" cy="270" r="252" fill="none" stroke="#2A4569"/><circle cx="280" cy="270" r="140" fill="rgba(255,255,255,.03)" stroke="#24406A"/><polygon points="280,65 475,207 400,437 160,437 85,207" fill="none" stroke="#2F4C74" stroke-width="1.2"/><g stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 8"><line x1="280" y1="270" x2="280" y2="65" stroke="#8FA7E6" stroke-opacity=".75"/><line x1="280" y1="270" x2="475" y2="207" stroke="#6FC2C7" stroke-opacity=".75"/><line x1="280" y1="270" x2="400" y2="437" stroke="#E09BBE" stroke-opacity=".75"/><line x1="280" y1="270" x2="160" y2="437" stroke="#8CC6A3" stroke-opacity=".75"/><line x1="280" y1="270" x2="85" y2="207" stroke="#D9B57C" stroke-opacity=".75"/></g></svg>
+  <svg class="orbit" viewBox="0 0 560 540" aria-hidden="true"><circle cx="280" cy="270" r="205" fill="none" stroke="#4A6C99" stroke-dasharray="3 9"/><circle cx="485" cy="270" r="3.5" fill="#8FA7E6"/></svg>
+  <div class="core inc"><b>企業智慧經營</b><small lang="en">Enterprise Intelligence</small></div>
+  <a class="node nin top" href="#theme-talent" style="left:50.0%;top:12.04%;animation-delay:0.4s"><span class="dot" style="background:rgba(143,167,230,.16);border:1px solid #8FA7E6;color:#B9C9F2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.3c2.3.1 4.2 1.7 4.8 4.7"/></svg></span><span class="lbl" style="color:#B9C9F2">人才管理</span></a><a class="node nin" href="#theme-ops" style="left:84.82%;top:38.33%;animation-delay:0.46s"><span class="dot" style="background:rgba(111,194,199,.16);border:1px solid #6FC2C7;color:#A5DDE0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3h12V9M12 12v3"/></svg></span><span class="lbl" style="color:#A5DDE0">營運效率</span></a><a class="node nin" href="#theme-customer" style="left:71.43%;top:80.93%;animation-delay:0.52s"><span class="dot" style="background:rgba(224,155,190,.16);border:1px solid #E09BBE;color:#F0C3D9"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span><span class="lbl" style="color:#F0C3D9">顧客服務</span></a><a class="node nin" href="#theme-safety" style="left:28.57%;top:80.93%;animation-delay:0.58s"><span class="dot" style="background:rgba(140,198,163,.16);border:1px solid #8CC6A3;color:#B5DDC4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="lbl" style="color:#B5DDC4">職場安全</span></a><a class="node nin" href="#theme-transformation" style="left:15.18%;top:38.33%;animation-delay:0.64s"><span class="dot" style="background:rgba(217,181,124,.16);border:1px solid #D9B57C;color:#EBD2A6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="lbl" style="color:#EBD2A6">轉型支援</span></a>
+</div></div>
+    </div>
+    <nav class="tcards" aria-label="五大服務主題"><a class="tcard" href="#theme-talent" data-theme="talent"><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.3c2.3.1 4.2 1.7 4.8 4.7"/></svg>人才管理</span><span class="d">招募、面試、新人培育到團隊管理與留才</span><span class="n">4 項服務</span></a><a class="tcard" href="#theme-ops" data-theme="ops"><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3h12V9M12 12v3"/></svg>智慧營運</span><span class="d">減少重複行政，整合訂單、庫存與流程</span><span class="n">2 項服務</span></a><a class="tcard" href="#theme-customer" data-theme="customer"><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>顧客服務</span><span class="d">處理常見詢問，協助顧客做選擇</span><span class="n">2 項服務</span></a><a class="tcard" href="#theme-safety" data-theme="safety"><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>組織與職場安全</span><span class="d">建立預防、通報與應對制度</span><span class="n">1 項服務</span></a><a class="tcard" href="#theme-transformation" data-theme="transformation"><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>企業轉型</span><span class="d">釐清起點，評估可運用的政府資源</span><span class="n">1 項服務</span></a></nav>
+  </div>
+</section>
+<section id="needs" class="sec" aria-labelledby="needsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="needsTitle" class="h2">您的企業，現在最想改善什麼？</h2>
+      <p class="lede">每家企業的經營挑戰都不一樣。從您每天遇到的問題出發，找到適合的工具與改善方式。</p>
+    </div>
+    <noscript><p class="lede">需求探索功能需要啟用 JavaScript。您可以直接<a href="#solutions">瀏覽全部服務</a>，或透過 <a href="https://line.me/R/ti/p/@451dutnw">LINE</a>、<a href="mailto:contact@wepredict.io">Email</a> 與我們聯絡。</p></noscript>
+    <div class="needs-grid js-only">
+      <div>
+        <div class="needs-top"><p id="needsHint">可複選您目前關心的企業經營問題。</p><button type="button" class="clear-btn" id="needsClear" disabled>清除選擇</button></div>
+        <ul class="need-list" id="needList" aria-describedby="needsHint"></ul>
+        <a class="btn btn--primary jump-recs" id="jumpRecs" href="#recPanel" hidden>查看建議方案</a>
+      </div>
+      <aside class="rec-panel" id="recPanel" tabindex="-1" aria-labelledby="recTitle">
+        <div class="rec-head"><h3 id="recTitle">建議優先了解</h3><p class="rec-count" id="recCount" aria-live="polite"></p></div>
+        <div id="recEmpty" class="rec-empty">
+          <div class="skel" aria-hidden="true"><span style="width:72%"></span><span style="width:88%;background:#E9EEF5"></span><span style="width:56%;background:#EEF2F7"></span></div>
+          <p>選擇想改善的問題，這裡會列出建議了解的服務與推薦理由。瀏覽服務時按「加入我的需求摘要」，也會出現在這裡。</p>
+          <a class="btn btn--ghost btn--sm" href="#solutions">瀏覽全部服務</a>
+        </div>
+        <div id="recFull" hidden>
+          <ul class="rec-list" id="recList"></ul>
+          <div class="summary">
+            <label for="summaryText">我的需求摘要</label>
+            <textarea id="summaryText" readonly></textarea>
+            <div class="summary-actions">
+              <button type="button" class="btn btn--primary btn--sm" id="copySummary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>複製我的需求摘要</button>
+              <a class="btn btn--line btn--sm" id="lineSummary" href="https://line.me/R/ti/p/@451dutnw" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>用 LINE 傳送需求摘要<span class="sr-only">（另開新視窗）</span></a>
+              <a class="btn btn--ghost btn--sm" id="mailSummary" href="mailto:contact@wepredict.io"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>以 Email 寄出需求摘要</a>
+            </div>
+            <p class="summary-tip">LINE 與 Email 會開啟並帶入這份摘要，確認後再按送出。若 LINE 沒有帶入文字，請改用「複製我的需求摘要」後貼上。摘要只存在於這個頁面，不會自動傳送或保存。</p>
+            <p class="copy-fallback" id="copyFallback" role="status" hidden>無法自動複製。摘要文字已選取，請按 Ctrl＋C（Mac 為 ⌘＋C）或長按複製。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="solutions" aria-labelledby="solTitle">
+  <div class="sol-head"><div class="wrap"><h2 id="solTitle" class="h2" style="margin-bottom:12px">五大主題、十項服務</h2><p class="lede">從人才管理到企業轉型，依您想改善的工作找到對應服務。每項服務都可以展開，查看服務內容、示例、交付與導入前提。</p></div></div>
+  <nav class="subnav" aria-label="服務主題"><div class="wrap"><ul><li><a href="#theme-talent" data-theme="talent"><i aria-hidden="true"></i>人才管理</a></li><li><a href="#theme-ops" data-theme="ops"><i aria-hidden="true"></i>智慧營運</a></li><li><a href="#theme-customer" data-theme="customer"><i aria-hidden="true"></i>顧客服務</a></li><li><a href="#theme-safety" data-theme="safety"><i aria-hidden="true"></i>組織與職場安全</a></li><li><a href="#theme-transformation" data-theme="transformation"><i aria-hidden="true"></i>企業轉型</a></li></ul></div></nav>
+  <section class="theme talent" id="theme-talent" data-theme="talent" aria-label="人才管理">
+  <div class="wrap">
+    <div class="theme-head"><div><span class="theme-label"><i></i>人才管理</span><h3>選對人，也讓人才發揮所長</h3></div><p>好的管理不只是找到優秀的人，更重要的是找到適合的人，並且知道如何讓他在團隊中發揮價值。結合人才科學、特質評鑑與 AI，協助企業從招募、面試、新人培育到團隊管理與留才，建立更有依據的人才決策方式。</p></div>
+    <div class="svc-grid"><article class="svc" id="p01" data-theme="talent" data-name="AI 人才通" data-sub="每位主管的智慧管理助理" data-lead="更快了解員工，找到適合他的帶領與溝通方式。">
+  <div class="vig">
+  <div class="pers-top"><span class="vt">依個人使用說明書，調整交辦方式<span class="vs">同一件工作：交辦新人整理客戶資料</span></span>
+    <div class="seg js-only" role="tablist" aria-label="虛構員工"><button type="button" role="tab" id="ptA" aria-selected="true" aria-controls="ppA" data-p="A">員工 A</button><button type="button" role="tab" id="ptB" aria-selected="false" aria-controls="ppB" data-p="B" tabindex="-1">員工 B</button></div></div>
+  <div class="pers-panel" id="ppA" role="tabpanel" aria-labelledby="ptA" data-label="員工 A"><p class="pref">工作偏好：<b>偏好清楚步驟與完成標準</b></p><ul class="check-list"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>提供範本與檢核表</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>約定第一次檢查時間</li></ul></div>
+  <div class="pers-panel" id="ppB" role="tabpanel" aria-labelledby="ptB" data-label="員工 B" hidden><p class="pref">工作偏好：<b>偏好先理解目標並保留執行彈性</b></p><ul class="check-list"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>先說明資料用途與成果標準</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>讓對方提出整理方式</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>約定交付時間</li></ul></div>
+  <div class="cap"><span class="note">虛構情境示意，並非真實特質評鑑輸出</span></div>
+</div>
+  <div class="svc-body">
+    <p class="svc-scene">同樣的管理方式，不一定適合每一位員工。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.6 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M18 12.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><div><h4 id="p01-t">AI 人才通</h4><span class="sub">每位主管的智慧管理助理</span></div></div>
+    <p class="svc-lead">更快了解員工，找到適合他的帶領與溝通方式。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p01-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p01-d" role="region" aria-labelledby="p01-t">
+  <dl>
+    <div><dt>服務</dt><dd>透過人才特質評鑑與 AI 分析，讓主管更快了解員工的工作方式、溝通需求及可能遇到的困難，並取得可直接運用的管理建議。</dd></div>
+    <div><dt>示例</dt><dd class="ex">新人到職後，主管先取得適合該員工的溝通與帶領建議，再依實際工作表現調整管理方式。</dd></div>
+    <div><dt>交付與效益</dt><dd>可應用於新人帶領、個人化面試、工作分配、團隊合作、績效溝通與員工留才等 28 項管理工具；提供題本、指南、手冊及談話腳本等成果，並有個人使用說明書，說明工作動能來源、耗能情境與溝通建議。協助降低反覆摸索的時間。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>企業經營者、主管、人資及擴編企業。人才須完成適用的特質評鑑。管理建議僅供參考，不取代主管判斷。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8CAI%20%E4%BA%BA%E6%89%8D%E9%80%9A%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p01" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://yodm.tw/_talent_master" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article><article class="svc" id="p03" data-theme="talent" data-name="職務適任評鑑" data-sub="JCA 客製化選才工具" data-lead="依照實際職務需求，建立專屬人才評估標準。">
+  <div class="vig"><span class="vt">依企業職位量身建立，不是通用版本</span><div class="vlist"><div class="vrow"><span class="vnum">1</span><b>了解職位與需求</b></div><div class="vrow"><span class="vnum">2</span><b>建立專屬評鑑</b></div><div class="vrow"><span class="vnum">3</span><b>線上作答</b></div><div class="vrow"><span class="vnum on">4</span><b>後台查看適任評分與特質說明</b></div></div>
+  <div class="vchips"><span class="vchip">7/24 線上施測</span><span class="vchip">可大量發送</span><span class="vchip">不同職務分別建立標準</span></div></div>
+  <div class="svc-body">
+    <p class="svc-scene">不同工作，需要不同的人才條件。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3.5h6v1"/><path d="m9 12.5 2 2 4-4"/></svg></span><div><h4 id="p03-t">職務適任評鑑</h4><span class="sub">JCA 客製化選才工具</span></div></div>
+    <p class="svc-lead">依照實際職務需求，建立專屬人才評估標準。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p03-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p03-d" role="region" aria-labelledby="p03-t">
+  <dl>
+    <div><dt>服務</dt><dd>依企業工作內容、職務需求與人才樣貌，以心理學為基礎建立專屬特質評鑑。線上作答後，後台可查看適任評分與特質說明。</dd></div>
+    <div><dt>示例</dt><dd class="ex">門市銷售與內勤行政的工作需求不同，可分別建立評估標準。</dd></div>
+    <div><dt>交付與效益</dt><dd>職務輪廓、客製評鑑、線上施測及適任資訊；讓面試更有方向，人選比較更一致。7/24 線上施測，可大量發送，擴大招募管道。累積適用績效資料後，可評估延伸預測模型。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>尚無大量績效資料，但有明確職務需求的企業。評鑑結果需與面試及其他職務相關證據共同使用。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E8%81%B7%E5%8B%99%E9%81%A9%E4%BB%BB%E8%A9%95%E9%91%91%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p03" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://www.wepredict.io/jca" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article><article class="svc" id="p02" data-theme="talent" data-name="人才績效與留任預測" data-sub="PFM 績效指紋模型" data-lead="用企業自己的數據，增加選才與留才決策的依據。">
+  <div class="vig"><span class="vt">以企業自己的資料建立專屬模型</span><div class="vflow"><span class="st">定義效標</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg><span class="st">評估資料</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg><span class="st">建模</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg><span class="st">驗證</span></div>
+  <div class="vout"><b>依約定提供：</b>職務預測模型、人才盤點資訊，協助比較人選與辨識值得關注的留任風險。</div></div>
+  <div class="svc-body">
+    <p class="svc-scene">企業真正需要的，不一定是履歷最漂亮的人。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/><circle cx="19" cy="7" r="1.2"/></svg></span><div><h4 id="p02-t">人才績效與留任預測</h4><span class="sub">PFM 績效指紋模型</span></div></div>
+    <p class="svc-lead">用企業自己的數據，增加選才與留才決策的依據。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p02-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p02-d" role="region" aria-labelledby="p02-t">
+  <dl>
+    <div><dt>服務</dt><dd>結合企業過往績效、服務品質或留任紀錄與人才特質，建立專屬預測模型，協助了解哪些人才特徵與實際工作表現有關。</dd></div>
+    <div><dt>示例</dt><dd class="ex">銷售型企業運用過往業務績效紀錄，建立與該職務相關的人才模型，協助辨識值得優先面試的人選。</dd></div>
+    <div><dt>交付與效益</dt><dd>定義效標、評估資料、建模及驗證；可依約定提供職務預測模型及人才盤點資訊，協助比較人選或辨識值得關注的留任風險。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>具備足夠且適切歷史績效或留任資料的企業。實際預測能力須經模型驗證，不保證個人表現或離職結果。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E4%BA%BA%E6%89%8D%E7%B8%BE%E6%95%88%E8%88%87%E7%95%99%E4%BB%BB%E9%A0%90%E6%B8%AC%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p02" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://www.wepredict.io" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article><article class="svc" id="p08" data-theme="talent" data-name="招募與面試流程設計" data-sub="顧問服務" data-lead="建立一致的選才條件、面試方法與評分標準。">
+  <div class="vig"><span class="vt">顧問協助規劃企業的招募與面試方式</span><div class="vlist"><div class="vrow"><span class="vnum">1</span><span><b>主管訪談</b><span>　了解用人需求</span></span></div><div class="vrow"><span class="vnum">2</span><span><b>釐清條件</b><span>　職務內容、人才條件與關鍵能力</span></span></div><div class="vrow"><span class="vnum on">3</span><span><b>產出工具</b><span>　職缺文案、結構化面試題目、評分表</span></span></div></div>
+  <div class="vba"><span>各主管各自面試、各憑感覺判斷</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg><span>一致的選才條件、面試方法與評分標準</span></div></div>
+  <div class="svc-body">
+    <p class="svc-scene">讓每一次面試，都更接近企業真正的用人需求。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><div><h4 id="p08-t">招募與面試流程設計</h4><span class="sub">顧問服務</span></div></div>
+    <p class="svc-lead">建立一致的選才條件、面試方法與評分標準。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p08-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p08-d" role="region" aria-labelledby="p08-t">
+  <dl>
+    <div><dt>服務</dt><dd>顧問訪談用人主管，釐清職務內容、人才條件與關鍵能力。</dd></div>
+    <div><dt>示例</dt><dd class="ex">多位主管同時招募門市人員，可使用一致的面試題目與評分標準，減少判斷落差。</dd></div>
+    <div><dt>交付與效益</dt><dd>職缺文案、結構化面試題目、評分表，改善不同主管各自面試、各憑感覺判斷的情況。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>經常招募、快速展店或建立人資制度的企業。需要用人需求與主管訪談。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E6%8B%9B%E5%8B%9F%E8%88%87%E9%9D%A2%E8%A9%A6%E6%B5%81%E7%A8%8B%E8%A8%AD%E8%A8%88%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p08" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    
+  </div>
+</div>
+</article></div>
+    <div class="compare"><div class="compare-cap"><h4>人才服務比較</h4><p>四項人才服務解決的問題與導入前提不同，可依現況選擇。</p></div>
+<table><thead><tr><th scope="col">服務</th><th scope="col">主要問題</th><th scope="col">導入前提</th></tr></thead><tbody><tr><th scope="row"><a href="#p01">AI 人才通</a><small>每位主管的智慧管理助理</small></th><td data-label="主要問題">如何面試、帶領與管理個別員工</td><td data-label="導入前提">人才完成特質評鑑</td></tr><tr><th scope="row"><a href="#p03">JCA</a><small>職務適任評鑑</small></th><td data-label="主要問題">哪些人較符合職位</td><td data-label="導入前提">明確職務需求</td></tr><tr><th scope="row"><a href="#p02">PFM</a><small>人才績效與留任預測</small></th><td data-label="主要問題">哪些人才特徵與績效或留任相關</td><td data-label="導入前提">足夠且可用的歷史資料</td></tr><tr><th scope="row"><a href="#p08">招募流程設計</a><small>招募與面試流程設計</small></th><td data-label="主要問題">如何建立一致的面試與選才方法</td><td data-label="導入前提">用人需求與主管訪談</td></tr></tbody></table></div>
+  </div>
+</section><section class="theme ops dk" id="theme-ops" data-theme="ops" aria-label="智慧營運">
+  <div class="wrap">
+    <div class="theme-head"><div><span class="theme-label"><i></i>智慧營運</span><h3>讓工作流程更順暢，把時間還給員工</h3></div><p>企業每天有大量時間花在找資料、複製貼上、反覆確認與跨部門溝通。我們協助企業將 AI 與現有工作流程、管理系統整合，讓資訊能夠順利流動，減少不必要的重複工作。</p></div>
+    <div class="panel-dk">
+  <div class="demo-head"><div><h4>從一則詢價訊息，到一份待確認的報價草稿。</h4><p>點選步驟查看每個階段，或播放完整流程。</p></div><span class="note">情境示意，非實際交易</span></div>
+  <div class="agent">
+    <div>
+      <div class="agent-msg"><span class="from"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>客戶透過 LINE 傳來的詢價</span>「請幫我確認 A 商品 100 件及 B 商品 50 件的價格與交期。」</div>
+      <ol class="steps js-only" role="tablist" aria-label="報價流程步驟"><li role="presentation"><button type="button" role="tab" class="step" id="as0" aria-selected="true" aria-controls="ap0"><span class="k">1</span><span><b>辨識需求</b><small>AI 協助</small></span></button></li><li role="presentation"><button type="button" role="tab" class="step" id="as1" aria-selected="false" aria-controls="ap1" tabindex="-1"><span class="k">2</span><span><b>查詢授權資料</b><small>AI 協助（僅限授權資料）</small></span></button></li><li role="presentation"><button type="button" role="tab" class="step" id="as2" aria-selected="false" aria-controls="ap2" tabindex="-1"><span class="k">3</span><span><b>準備報價草稿</b><small>AI 協助</small></span></button></li><li role="presentation"><button type="button" role="tab" class="step human" id="as3" aria-selected="false" aria-controls="ap3" tabindex="-1"><span class="k">4</span><span><b>業務確認價格及交期</b><small>由業務人員確認</small></span></button></li><li role="presentation"><button type="button" role="tab" class="step" id="as4" aria-selected="false" aria-controls="ap4" tabindex="-1"><span class="k">5</span><span><b>依授權執行後續流程</b><small>業務核准後執行</small></span></button></li></ol>
+      <div class="agent-ctrl js-only"><button type="button" class="btn btn--light btn--sm" id="agentPlay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z"/></svg><span class="lbl">播放流程</span></button><button type="button" class="btn btn--outline-light btn--sm" id="agentReset"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/></svg>重播</button></div>
+    </div>
+    <div class="agent-panel" aria-live="polite"><div class="ap on" id="ap0" role="tabpanel" aria-labelledby="as0"><div class="ap-head"><b>步驟 1｜辨識需求</b><span class="actor">AI 協助</span></div><p>AI 從訊息中擷取品項、數量，以及客戶想確認的事項。</p><table class="mt"><thead><tr><th scope="col">品項</th><th scope="col">數量</th><th scope="col">客戶想確認</th></tr></thead><tbody><tr><td>A 商品</td><td>100 件</td><td>價格、交期</td></tr><tr><td>B 商品</td><td>50 件</td><td>價格、交期</td></tr></tbody></table></div><div class="ap" id="ap1" role="tabpanel" aria-labelledby="as1"><div class="ap-head"><b>步驟 2｜查詢授權資料</b><span class="actor">AI 協助（僅限授權資料）</span></div><p>只在授權範圍內查詢企業資料，例如商品資料、價格表與庫存狀態。</p><table class="mt"><thead><tr><th scope="col">資料來源</th><th scope="col">權限</th><th scope="col">狀態</th></tr></thead><tbody><tr><td>商品資料</td><td>已授權查詢</td><td><span class="ok">已查詢</span></td></tr><tr><td>價格表</td><td>已授權查詢</td><td><span class="ok">已查詢</span></td></tr><tr><td>庫存與交期</td><td>已授權查詢</td><td><span class="pend">待確認</span></td></tr></tbody></table></div><div class="ap" id="ap2" role="tabpanel" aria-labelledby="as2"><div class="ap-head"><b>步驟 3｜準備報價草稿</b><span class="actor">AI 協助</span></div><p>依查詢結果整理成報價草稿。價格與交期保留給業務確認。</p><table class="mt"><thead><tr><th scope="col">品項</th><th scope="col">數量</th><th scope="col">單價</th><th scope="col">交期</th></tr></thead><tbody><tr><td>A 商品</td><td>100 件</td><td><span class="pend">待確認</span></td><td><span class="pend">待確認</span></td></tr><tr><td>B 商品</td><td>50 件</td><td><span class="pend">待確認</span></td><td><span class="pend">待確認</span></td></tr></tbody></table></div><div class="ap" id="ap3" role="tabpanel" aria-labelledby="as3"><div class="ap-head"><b>步驟 4｜業務確認價格及交期</b><span class="actor human">由業務人員確認</span></div><p>由業務人員檢查草稿，確認價格、交期與報價條件。AI 不會自行決定價格或交期。</p><ul class="tick-list"><li><span class="box" aria-hidden="true"></span>確認單價與報價條件</li><li><span class="box" aria-hidden="true"></span>確認交期與可用庫存</li><li><span class="box" aria-hidden="true"></span>修改後核准報價草稿</li></ul></div><div class="ap" id="ap4" role="tabpanel" aria-labelledby="as4"><div class="ap-head"><b>步驟 5｜依授權執行後續流程</b><span class="actor">業務核准後執行</span></div><p>業務核准後，才依事先約定的授權範圍執行後續工作。</p><ul class="tick-list"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>業務核准後寄出報價</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>建立後續追蹤提醒</li><li class="warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>未經授權的動作不會執行</li></ul></div></div>
+  </div>
+</div>
+    <div class="panel-dk erp">
+  <div class="erp-map"><svg viewBox="0 0 100 78" preserveAspectRatio="none" aria-hidden="true"><g stroke="#6FC2C7" stroke-opacity=".5" stroke-width=".5" stroke-dasharray="1.4 1.4" fill="none"><line x1="50" y1="39" x2="22" y2="12"/><line x1="50" y1="39" x2="78" y2="12"/><line x1="50" y1="39" x2="22" y2="66"/><line x1="50" y1="39" x2="78" y2="66"/></g></svg>
+    <div class="erp-core"><span>ERP 統一營運資訊<small>＋ AI 應用</small></span></div><button type="button" class="erp-node" style="left:22%;top:15.4%" aria-pressed="false" data-erp="order" data-t="業務訂單" data-d="接單資訊建立在同一個系統，後續採購、庫存與出貨可以沿用，不必重複輸入。">業務訂單</button><button type="button" class="erp-node" style="left:78%;top:15.4%" aria-pressed="false" data-erp="purchase" data-t="採購管理" data-d="依訂單與庫存狀況，掌握需要請購的項目與處理進度。">採購管理</button><button type="button" class="erp-node" style="left:22%;top:84.6%" aria-pressed="false" data-erp="stock" data-t="庫存管理" data-d="庫存集中記錄，確認可用數量與交期時不再各自詢問。">庫存管理</button><button type="button" class="erp-node" style="left:78%;top:84.6%" aria-pressed="false" data-erp="ship" data-t="出貨管理" data-d="出貨進度與訂單狀態對應，管理者更清楚哪些工作尚待處理。">出貨管理</button></div>
+  <div class="erp-info"><b class="t">企業管理系統的資訊如何串起來</b><p class="js-only">點選外圍節點，查看該環節在統一系統中的角色。</p>
+    <div class="erp-out js-only" id="erpOut" aria-live="polite"><b>ERP 統一營運資訊</b>　以統一系統作為基礎，再依需求加入 AI 查詢、整理與流程自動化。</div>
+    <ul class="erp-list"><li><b style="color:#fff">業務訂單</b>：接單資訊建立在同一個系統，後續採購、庫存與出貨可以沿用，不必重複輸入。</li><li><b style="color:#fff">採購管理</b>：依訂單與庫存狀況，掌握需要請購的項目與處理進度。</li><li><b style="color:#fff">庫存管理</b>：庫存集中記錄，確認可用數量與交期時不再各自詢問。</li><li><b style="color:#fff">出貨管理</b>：出貨進度與訂單狀態對應，管理者更清楚哪些工作尚待處理。</li></ul>
+    <p class="note" style="margin:10px 0 0">實際串接範圍依企業既有系統與約定內容規劃。</p></div>
+</div>
+    <div class="svc-grid ops-cards"><article class="svc" id="p04" data-theme="ops" data-name="AI 企業助理" data-sub="AI Agent" data-lead="讓 AI 不只回答問題，還能協助完成工作。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">接單、請購、報價常要在不同工具間搬資料。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><div><h4 id="p04-t">AI 企業助理</h4><span class="sub">AI Agent</span></div></div>
+    <p class="svc-lead">讓 AI 不只回答問題，還能協助完成工作。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p04-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p04-d" role="region" aria-labelledby="p04-t">
+  <dl>
+    <div><dt>服務</dt><dd>協助整理 LINE、Email、照片、語音、PDF、Excel 等訊息與文件，查詢企業資料、準備報價與表單，並依授權接續後續工作。可評估串接既有 ERP、CRM 及工作工具。</dd></div>
+    <div><dt>示例</dt><dd class="ex">業務收到詢價訊息，AI 擷取商品與數量、查詢資料、準備報價草稿，再由業務確認及發送。</dd></div>
+    <div><dt>交付與效益</dt><dd>依需求建置工作流程、資料串接與人工核准機制，減少重打及漏接，讓主管更容易掌握處理進度。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>業務、採購、行政、財會、門市等重複性流程。功能依資料品質、系統串接、權限與約定範圍而定。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8CAI%20%E4%BC%81%E6%A5%AD%E5%8A%A9%E7%90%86%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p04" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://yodm.tw/wp_agent" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article><article class="svc" id="p05" data-theme="ops" data-name="企業管理系統" data-sub="ERP 客製建置與 AI 整合" data-lead="讓訂單、庫存及營運資訊不再分散。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">訂單與庫存各自記錄，交期靠人工詢問。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></span><div><h4 id="p05-t">企業管理系統</h4><span class="sub">ERP 客製建置與 AI 整合</span></div></div>
+    <p class="svc-lead">讓訂單、庫存及營運資訊不再分散。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p05-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p05-d" role="region" aria-labelledby="p05-t">
+  <dl>
+    <div><dt>服務</dt><dd>依實際營運流程規劃及建置企業管理系統，整合訂單、採購、庫存、出貨及相關資訊；建立基礎後可搭配 AI 查詢、整理及流程自動化。</dd></div>
+    <div><dt>示例</dt><dd class="ex">業務接單後，訂單、庫存與採購資訊依規劃流程串接，管理者更清楚知道哪些工作尚待處理。</dd></div>
+    <div><dt>交付與效益</dt><dd>依約定範圍提供系統規劃、建置、資料整合及 AI 應用，降低跨系統重複輸入，協助掌握待處理事項。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>製造、批發、零售及跨部門營運管理需求。須先盤點既有系統、資料及流程。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E4%BC%81%E6%A5%AD%E7%AE%A1%E7%90%86%E7%B3%BB%E7%B5%B1%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p05" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    
+  </div>
+</div>
+</article></div>
+    <div class="callout-dk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><p><b>已經有 ERP 或其他管理系統？</b>也可以先評估整合 AI，不一定需要重新更換整套系統。</p></div>
+  </div>
+</section><section class="theme customer" id="theme-customer" data-theme="customer" aria-label="顧客服務">
+  <div class="wrap">
+    <div class="theme-head"><div><span class="theme-label"><i></i>顧客服務</span><h3>讓每一位顧客，更快獲得需要的資訊</h3></div><p>從顧客第一次認識品牌，到詢問商品、比較選擇及購買決策，每一次互動都可能影響顧客是否願意繼續了解。透過 AI 協助處理重複性詢問、提供商品資訊與購買建議，讓真人客服將時間留給更需要專業處理的問題。</p></div>
+    <div class="cust"><div class="cust-cards"><article class="svc" id="p06" data-theme="customer" data-name="AI 智慧客服" data-sub="MiniBot" data-lead="讓顧客更快取得常見問題的答案。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">客服經常重複回答商品規格、運費、付款方式或服務規則。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M10.2 8.6a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.3"/><path d="M12 13.6h.01"/></svg></span><div><h4 id="p06-t">AI 智慧客服</h4><span class="sub">MiniBot</span></div></div>
+    <p class="svc-lead">讓顧客更快取得常見問題的答案。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p06-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p06-d" role="region" aria-labelledby="p06-t">
+  <dl>
+    <div><dt>服務</dt><dd>將商品資訊、服務說明及常見問題整理成專屬知識內容，發布到網站供 AI 回答。</dd></div>
+    <div><dt>示例</dt><dd class="ex">非營業時間，顧客詢問商品規格、運費或服務方式時，AI 依已發布內容提供回覆。</dd></div>
+    <div><dt>交付與效益</dt><dd>網站客服視窗、知識內容維護、發布前試問、無法回答問題清單與真人聯絡提示；減少重複回答負擔。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>品牌官網、服務業、電商、零售。須提供並維護正確知識內容。不直接處理退款、訂單及高風險專業建議。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8CAI%20%E6%99%BA%E6%85%A7%E5%AE%A2%E6%9C%8D%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p06" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://yodm.tw/minibot" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article><article class="svc" id="p07" data-theme="customer" data-name="AI 智慧導購" data-sub="客服進階版" data-lead="從回答問題，進一步協助顧客做選擇。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">商品多、優惠常更換，顧客不易找到符合需求的商品。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></span><div><h4 id="p07-t">AI 智慧導購</h4><span class="sub">客服進階版</span></div></div>
+    <p class="svc-lead">從回答問題，進一步協助顧客做選擇。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p07-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p07-d" role="region" aria-labelledby="p07-t">
+  <dl>
+    <div><dt>服務</dt><dd>依顧客用途、偏好與商品資訊推薦合適商品或搭配組合，並引導至商品頁；可評估整合商品目錄、優惠及可用庫存資料。</dd></div>
+    <div><dt>示例</dt><dd class="ex">顧客不知道選哪一款時，AI 透過簡單對話了解需求並縮小商品選擇範圍。</dd></div>
+    <div><dt>交付與效益</dt><dd>依專案範圍提供商品推薦對話與購物引導，減少反覆詢問與選擇時間。不承諾轉換率或營收提升。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>品項較多、需要商品解說的品牌及零售企業。商品與庫存資訊須可取得且適時更新。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8CAI%20%E6%99%BA%E6%85%A7%E5%B0%8E%E8%B3%BC%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p07" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    <a class="link-more" href="https://yodm.tw/minibot" target="_blank" rel="noopener noreferrer">查看完整介紹<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg><small>（另開新頁）</small></a>
+  </div>
+</div>
+</article></div><div class="chat-wrap"><div class="chat">
+  <div class="chat-head"><div class="who"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/></svg></span><h4>親自看看 AI 顧客服務如何運作。</h4></div><span class="note">模擬對話，非即時 AI 服務</span></div>
+  <div class="chat-tabs js-only" role="tablist" aria-label="顧客情境"><button type="button" role="tab" id="ct-rec" aria-selected="true" aria-controls="cl-rec">商品推薦</button><button type="button" role="tab" id="ct-ship" aria-selected="false" aria-controls="cl-ship" tabindex="-1">配送詢問</button><button type="button" role="tab" id="ct-human" aria-selected="false" aria-controls="cl-human" tabindex="-1">轉真人服務</button></div>
+  <div class="chat-log" id="cl-rec" role="tabpanel" aria-labelledby="ct-rec" data-label="商品推薦"><div class="bub u"><small>顧客</small>我想找一份送給客戶的禮物，預算大概 1,000 元。</div><div class="bub a"><small>AI 客服</small>可以先了解您希望是實用型商品、食品禮盒，還是具有品牌特色的禮品嗎？我可以依商品資料協助您縮小選擇範圍。</div></div><div class="chat-log" id="cl-ship" role="tabpanel" aria-labelledby="ct-ship" data-label="配送詢問" hidden><div class="bub u"><small>顧客</small>請問你們有提供宅配嗎？</div><div class="bub a"><small>AI 客服</small>我可以依照商家提供的配送規則，協助您確認配送方式、運費及配送範圍。</div></div><div class="chat-log" id="cl-human" role="tabpanel" aria-labelledby="ct-human" data-label="轉真人服務" hidden><div class="bub u"><small>顧客</small>可以幫我辦理退款嗎？</div><div class="bub a hand"><small>AI 客服</small>這項需求需要由專人確認訂單與相關規定，建議透過商家的真人客服進一步處理。</div></div>
+  <div class="chat-split"><div><b>AI 依已發布內容回覆</b><br>商品規格、運費、付款方式、服務規則等常見問題</div><div><b>由真人客服處理</b><br>退款、訂單及高風險專業建議</div></div>
+</div></div></div>
+  </div>
+</section><section class="theme safety" id="theme-safety" data-theme="safety" aria-label="組織與職場安全">
+  <div class="wrap">
+    <div class="theme-head"><div><span class="theme-label"><i></i>組織與職場安全</span><h3>從制度建立到主管應對</h3></div><p>建立良好的工作環境，不只是避免法律風險，也關係到員工信任、團隊合作與企業的長期經營。</p></div>
+    <div class="safety-grid">
+      <div><ol class="tiles" aria-label="服務內容四個步驟"><li class="tile"><div class="top"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class="no">01</span></div><b>風險盤點</b></li><li class="tile"><div class="top"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="no">02</span></div><b>主管教育</b></li><li class="tile"><div class="top"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></span><span class="no">03</span></div><b>制度與流程</b></li><li class="tile"><div class="top"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M8 20h8M5 7.5h14"/><path d="m5 7.5-2.5 6a2.5 2.5 0 0 0 5 0zM19 7.5l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg></span><span class="no">04</span></div><b>專業法律支援</b></li></ol><div class="ex-box"><b>示例：</b>主管收到員工反映不當對待或衝突時，依流程進行紀錄、通報及適當處理，而非各部門自行摸索。</div></div>
+      <article class="svc" id="p09" data-theme="safety" data-name="職場霸凌與不法侵害預防" data-sub="制度建立與主管應對" data-lead="讓企業有制度可依循，讓主管知道如何適切應對。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">企業希望建立日常預防及事件處理機制。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><h4 id="p09-t">職場霸凌與不法侵害預防</h4><span class="sub">制度建立與主管應對</span></div></div>
+    <p class="svc-lead">讓企業有制度可依循，讓主管知道如何適切應對。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p09-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p09-d" role="region" aria-labelledby="p09-t">
+  <dl>
+    <div><dt>服務</dt><dd>結合專業律師及顧問，協助風險盤點、主管教育、通報與申訴流程及事件應對指引規劃。</dd></div>
+    <div><dt>示例</dt><dd class="ex">主管收到員工反映不當對待或衝突時，依流程進行紀錄、通報及適當處理，而非各部門自行摸索。</dd></div>
+    <div><dt>交付與效益</dt><dd>依服務範圍提供風險盤點、主管教育、制度流程與必要法律支援；讓預防落實於管理及權責分工。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>經營者、人資、職安人員與主管。法律事項由適格專業人員處理，AI 或人格特質不能判定霸凌，也不能取代正式調查。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E8%81%B7%E5%A0%B4%E9%9C%B8%E5%87%8C%E8%88%87%E4%B8%8D%E6%B3%95%E4%BE%B5%E5%AE%B3%E9%A0%90%E9%98%B2%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p09" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    
+  </div>
+</div>
+</article>
+    </div>
+  </div>
+</section><section class="theme transformation" id="theme-transformation" data-theme="transformation" aria-label="企業轉型">
+  <div class="wrap">
+    <div class="theme-head"><div><span class="theme-label"><i></i>企業轉型</span><h3>找到適合的起點與可運用的資源</h3></div><p>企業想導入新工具或改善營運，往往不知道該從哪裡開始，也不確定需要多少預算、時間及人力。我們協助企業釐清需求、評估導入方式與可運用的政府資源，將改善構想整理成可執行的計畫。</p></div>
+    <div class="road"><ol aria-label="資源評估流程"><li><span class="no">01</span><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><b>需求與資格評估</b></span></li><li><span class="no">02</span><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg><b>資源與方案媒合</b></span></li><li><span class="no">03</span><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.1 0 1.1-1.1 2-2.5 2-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/></svg><b>計畫與預算規劃</b></span></li><li><span class="no">04</span><span class="t"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></svg><b>專案導入與執行支援</b></span></li></ol></div>
+    <article class="svc" id="p10" data-theme="transformation" data-name="政府補助規劃與企業轉型顧問" data-sub="資源評估與計畫規劃" data-lead="讓轉型不只是想法，而是有方向、有資源的執行計畫。">
+  
+  <div class="svc-body">
+    <p class="svc-scene">企業有 AI、營運改善、人才培育或轉型需求，希望評估政府資源。</p>
+    <div class="svc-title"><span class="svc-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><div><h4 id="p10-t">政府補助規劃與企業轉型顧問</h4><span class="sub">資源評估與計畫規劃</span></div></div>
+    <p class="svc-lead">讓轉型不只是想法，而是有方向、有資源的執行計畫。</p>
+    <span class="grow"></span>
+    <button type="button" class="svc-toggle js-only" aria-expanded="false" aria-controls="p10-d"><span class="lbl">了解服務</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="svc-detail" id="p10-d" role="region" aria-labelledby="p10-t">
+  <dl>
+    <div><dt>服務</dt><dd>依企業現況、目標及適用資格，盤點補助與輔導資源，規劃提案方向、經費運用與專案執行內容。</dd></div>
+    <div><dt>示例</dt><dd class="ex">企業想導入 AI 客服、改善訂單流程或建置人才管理工具時，可先評估是否有合適政府資源。</dd></div>
+    <div><dt>交付與效益</dt><dd>需求與資格評估、資源與方案媒合、計畫與預算規劃、專案導入與執行支援（依雙方約定範圍）。</dd></div>
+    <div><dt>適合對象與前提</dt><dd>有明確改善意願的企業。補助資格、金額、時程與核定結果依各計畫公告及審查為準。</dd></div>
+  </dl>
+  <div class="svc-cta">
+    <a class="btn btn--line btn--sm" href="https://line.me/R/oaMessage/%40451dutnw/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E6%94%BF%E5%BA%9C%E8%A3%9C%E5%8A%A9%E8%A6%8F%E5%8A%83%E8%88%87%E4%BC%81%E6%A5%AD%E8%BD%89%E5%9E%8B%E9%A1%A7%E5%95%8F%E3%80%8D%EF%BC%8C%E5%B8%8C%E6%9C%9B%E5%AE%89%E6%8E%92%E9%9C%80%E6%B1%82%E8%AB%AE%E8%A9%A2%EF%BC%8F%E7%94%A2%E5%93%81%E7%A4%BA%E7%AF%84%E3%80%82" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 詢問此服務<span class="sr-only">（另開新視窗）</span></a>
+    <button type="button" class="add-btn js-only" data-add="p10" aria-pressed="false"><span class="off">加入我的需求摘要</span><span class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>已加入需求摘要（再按一次移除）</span></button>
+    
+  </div>
+</div>
+</article>
+  </div>
+</section>
+</section>
+<section id="industries" class="sec" aria-labelledby="indTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="indTitle" class="h2">看看您的產業可以怎麼運用 AI</h2><p class="lede">從日常營運情境出發，搭配適合的工具及專業服務。</p></div>
+    <div class="ind-tabs" role="tablist" aria-label="產業"><button type="button" role="tab" id="tab-manufacturing" aria-selected="true" aria-controls="ind-manufacturing" data-ind="manufacturing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20V10l5 3v-3l5 3V5.5h4L18.5 20"/><path d="M3 20h18M7 16.5h1.5M11 16.5h1.5"/></svg>製造業</button><button type="button" role="tab" id="tab-retail" aria-selected="false" aria-controls="ind-retail" data-ind="retail" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5V20h13v-8.5M10 20v-5h4v5"/></svg>連鎖零售</button><button type="button" role="tab" id="tab-ecommerce" aria-selected="false" aria-controls="ind-ecommerce" data-ind="ecommerce" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>品牌電商</button><button type="button" role="tab" id="tab-professional" aria-selected="false" aria-controls="ind-professional" data-ind="professional" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></svg>專業服務業</button></div>
+    <div class="ind-panel on" id="ind-manufacturing" role="tabpanel" aria-labelledby="tab-manufacturing" tabindex="0">
+  <div class="ind-col ind-scene"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20V10l5 3v-3l5 3V5.5h4L18.5 20"/><path d="M3 20h18M7 16.5h1.5M11 16.5h1.5"/></svg></span><div><p class="lb">常見情境</p><h3>製造業</h3></div><p>接單、報價、採購、庫存資訊分散，現場與辦公室溝通耗時。</p></div>
+  <div class="ind-col"><p class="lb">服務組合</p><ul class="combo"><li><a href="#p04" data-theme="ops"><span><span class="k">業務與報價</span><span class="v"><i aria-hidden="true"></i>AI 企業助理</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p05" data-theme="ops"><span><span class="k">訂單與庫存</span><span class="v"><i aria-hidden="true"></i>企業管理系統</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p01" data-theme="talent"><span><span class="k">人才與主管</span><span class="v"><i aria-hidden="true"></i>AI 人才通</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li></ul></div>
+  <div class="ind-col ind-goal"><p class="lb">希望達成的改善方向</p><p>減少重複作業、改善資訊流動，讓主管更容易掌握進度。</p></div>
+</div><div class="ind-panel" id="ind-retail" role="tabpanel" aria-labelledby="tab-retail" tabindex="0">
+  <div class="ind-col ind-scene"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5V20h13v-8.5M10 20v-5h4v5"/></svg></span><div><p class="lb">常見情境</p><h3>連鎖零售</h3></div><p>門市招募頻繁、新人訓練不易，總部與門市反覆確認資訊。</p></div>
+  <div class="ind-col"><p class="lb">服務組合</p><ul class="combo"><li><a href="#p03" data-theme="talent"><span><span class="k">門市招募</span><span class="v"><i aria-hidden="true"></i>職務適任評鑑</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p01" data-theme="talent"><span><span class="k">新人培育</span><span class="v"><i aria-hidden="true"></i>AI 人才通</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p04" data-theme="ops"><span><span class="k">門市與總部</span><span class="v"><i aria-hidden="true"></i>AI 企業助理</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li></ul></div>
+  <div class="ind-col ind-goal"><p class="lb">希望達成的改善方向</p><p>建立一致的選才與管理方式，改善門市與總部工作效率。</p></div>
+</div><div class="ind-panel" id="ind-ecommerce" role="tabpanel" aria-labelledby="tab-ecommerce" tabindex="0">
+  <div class="ind-col ind-scene"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 4.5h2l2 10.5h10l2-7.5H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></span><div><p class="lb">常見情境</p><h3>品牌電商</h3></div><p>顧客反覆詢問商品，商品選擇多，客服難以即時處理所有需求。</p></div>
+  <div class="ind-col"><p class="lb">服務組合</p><ul class="combo"><li><a href="#p06" data-theme="customer"><span><span class="k">商品詢問</span><span class="v"><i aria-hidden="true"></i>AI 智慧客服</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p07" data-theme="customer"><span><span class="k">購物選擇</span><span class="v"><i aria-hidden="true"></i>AI 智慧導購</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p04" data-theme="ops"><span><span class="k">後台作業</span><span class="v"><i aria-hidden="true"></i>AI 企業助理</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li></ul></div>
+  <div class="ind-col ind-goal"><p class="lb">希望達成的改善方向</p><p>改善購物體驗，減少重複客服及後台行政工作。</p></div>
+</div><div class="ind-panel" id="ind-professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="0">
+  <div class="ind-col ind-scene"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></svg></span><div><p class="lb">常見情境</p><h3>專業服務業</h3></div><p>服務品質仰賴人員經驗，人才表現差異大，行政及客戶資訊處理耗時。</p></div>
+  <div class="ind-col"><p class="lb">服務組合</p><ul class="combo"><li><a href="#p03" data-theme="talent"><span><span class="k">人才選擇</span><span class="v"><i aria-hidden="true"></i>職務適任評鑑</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p02" data-theme="talent"><span><span class="k">人才選擇</span><span class="v"><i aria-hidden="true"></i>人才績效與留任預測</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p01" data-theme="talent"><span><span class="k">團隊協作</span><span class="v"><i aria-hidden="true"></i>AI 人才通</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p06" data-theme="customer"><span><span class="k">服務與行政</span><span class="v"><i aria-hidden="true"></i>AI 智慧客服</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li><li><a href="#p04" data-theme="ops"><span><span class="k">服務與行政</span><span class="v"><i aria-hidden="true"></i>AI 企業助理</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a></li></ul></div>
+  <div class="ind-col ind-goal"><p class="lb">希望達成的改善方向</p><p>建立更一致的人才決策方式，讓專業人員專注高價值服務。</p></div>
+</div>
+    <p class="ind-note">以上為產業應用組合示意，非固定套裝或已驗證客戶案例。</p>
+  </div>
+</section>
+<section id="trust" class="sec bg-surface" aria-labelledby="trustTitle">
+  <div class="wrap"><div class="trust">
+    <div><h2 id="trustTitle" class="h2">以真實企業需求為起點，以實際改善為目標。</h2><h3 class="sub">為什麼選擇 YOD × WePredict？</h3></div>
+    <ul class="values"><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><h4>以專業知識為基礎</h4><p>結合人才科學、數據建模與 AI 技術，讓工具建立在對人才與企業需求的理解之上。</p></li><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3h12V9M12 12v3"/></svg></span><h4>從實際工作出發</h4><p>不只提供 AI 對話功能，更重視工具如何融入企業每天的工作流程。</p></li><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></span><h4>依企業需求彈性導入</h4><p>從成熟工具到客製化系統，依現況、預算與改善目標規劃適合的方式。</p></li><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></svg></span><h4>結合工具與顧問服務</h4><p>從需求釐清、方案規劃到導入支援，協助企業將改善構想付諸實行。</p></li></ul>
+  </div>
+  <!-- 案例區：預設不顯示；核實並取得公開授權後，於 JS 的 CASES 陣列加入資料並設 published:true -->
+  <div id="caseStudies" hidden></div></div>
+</section>
+<section id="process" class="sec" aria-labelledby="procTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="procTitle" class="h2">不用一次改變全部，從最值得改善的工作開始。</h2><p class="lede">AI 導入不一定需要更換既有系統，也不一定要投入大型專案。我們會依企業的實際需求，評估適合直接使用的工具、需要整合的流程，以及值得客製化的部分。</p></div>
+    <ol class="process"><li><div class="pn"><b>01</b></div><h3>了解需求</h3><p>找出企業最想改善的工作或管理問題。</p></li><li><div class="pn"><b>02</b></div><h3>方案評估與示範</h3><p>了解 AI 或專業服務如何應用於企業的實際情境。</p></li><li><div class="pn"><b>03</b></div><h3>導入與試行</h3><p>選擇適合的工具、工作流程或部門開始使用。</p></li><li><div class="pn"><b>04</b></div><h3>檢視成果與擴展</h3><p>依實際使用成果，評估後續優化與擴展方向。</p></li></ol>
+    <div class="principles"><h3>我們的導入原則</h3><ul><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><div><h4>從一件事開始</h4><p>先挑一項最常卡住的工作試行，驗證流程後再逐步擴展，不用一次改變全部。</p></div></li><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><div><h4>人確認，AI 接手</h4><p>需要確認的事項由有權人員決定；AI 負責整理、查詢、開單與跟進。</p></div></li><li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><h4>特質資料有界線</h4><p>人格差異影響「如何溝通」，不改變基本尊重、員工權益與管理界線，也不作為診斷或處分的依據。</p></div></li></ul></div>
+    <div class="process-foot"><p>還不確定從哪一步開始？先告訴我們想改善的經營問題。</p><a class="btn btn--primary" href="#contact">預約需求諮詢</a></div>
+  </div>
+</section>
+<section id="faq" class="sec bg-surface" aria-labelledby="faqTitle">
+  <div class="wrap"><div class="faq">
+    <div><h2 id="faqTitle" class="h2" style="margin-bottom:10px">常見問題</h2><p class="muted" style="margin:0;color:var(--muted)">沒有看到您的問題？歡迎<a href="#contact">直接與我們聯絡</a>。</p></div>
+    <div class="faq-list"><details open><summary>公司沒有使用過 AI，也適合導入嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">可以。部分工具不需要企業具備 AI 技術能力，可從人才管理、客服或特定工作流程開始，再依使用需求逐步擴展。</p></details><details><summary>公司已經有 ERP，還需要重新建置嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">不一定。我們會先了解既有系統與資料是否具備串接條件，再評估保留、擴充、整合或重新建置的適合程度。</p></details><details><summary>一定要提供大量企業資料才能使用嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">不同服務的要求不同。例如 AI 人才通需要個人特質評鑑，AI 客服需要企業知識內容，而績效預測模型則需要足夠且合適的歷史資料。</p></details><details><summary>AI 可以直接替企業做決定嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">AI 可以協助整理資訊、提供建議及執行經授權的工作。涉及重要決策、人事、財務與法律事項，仍應由適當權責人員確認。</p></details><details><summary>導入費用如何計算？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">依工具使用規模、客製需求、系統整合與顧問服務範圍而有所不同。經需求評估後提供適合的方案與報價。</p></details><details><summary>可以申請政府補助嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">可依企業資格、導入內容及當期政府計畫進行評估，但補助並非所有企業皆適用，且無法保證核定。</p></details><details><summary>我們還不確定需要哪一種服務，可以先詢問嗎？<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="a">可以。您只需要先描述想改善的經營問題，我們可協助釐清需求與適合優先評估的方案。</p></details></div>
+  </div></div>
+</section>
+<section id="contact" class="contact dk" aria-labelledby="contactTitle">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" lang="en">LET'S FIND THE RIGHT SOLUTION</p>
+      <h2 id="contactTitle" class="h2">您的企業，可以從哪一件事開始改善？</h2>
+      <p class="body">無論是人才管理、工作效率、顧客服務，或是正在規劃企業轉型，都歡迎先與我們聊聊您的需求。從實際經營問題出發，一起找到適合企業現況的解決方式。</p>
+    </div>
+    <div class="glass-card">
+      <a class="btn btn--line btn--lg btn--block" id="contactLine" href="https://line.me/R/ti/p/@451dutnw" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 需求諮詢<span class="sr-only">（另開新視窗）</span></a>
+      <a class="btn btn--light btn--lg btn--block" id="contactMail" href="mailto:contact@wepredict.io"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email 洽詢與預約示範</a>
+      <span class="addr">contact@wepredict.io</span>
+      <div class="contact-sum" id="contactSum" hidden>您的需求摘要包含 <b id="contactCount">0</b> 項服務，LINE 與 Email 都會自動帶入。
+        <div><button type="button" class="btn btn--outline-light btn--sm" id="copySummary2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>複製我的需求摘要</button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer dk"><div class="wrap">
+  <p><b>YOD 宥定行銷 × WePredict</b>｜企業智慧經營解決方案｜<a href="mailto:contact@wepredict.io">contact@wepredict.io</a></p>
+  <nav aria-label="頁尾連結"><a href="https://www.wepredict.io" target="_blank" rel="noopener noreferrer">WePredict 官網<span class="sr-only">（另開新視窗）</span></a><a href="https://line.me/R/ti/p/@451dutnw" target="_blank" rel="noopener noreferrer">LINE 官方帳號<span class="sr-only">（另開新視窗）</span></a><a href="#home">回到頁首</a></nav>
+</div></footer>
+<div class="dock" id="dock" aria-label="快速洽詢">
+  <a class="btn btn--line" id="dockLine" href="https://line.me/R/ti/p/@451dutnw" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4c4.7 0 8.5 3 8.5 6.8 0 3.7-3.8 6.7-8.5 6.7-.7 0-1.3 0-2-.2L6 19.5v-3.3c-1.6-1.3-2.5-3.1-2.5-5.4C3.5 7 7.3 4 12 4z"/></svg>LINE 需求諮詢</a>
+  <a class="btn btn--primary" id="dockExplore" href="#needs">探索適合我的方案</a>
+  <button type="button" class="btn btn--primary" id="dockCopy" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>複製需求摘要</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span id="toastText"></span></div>
+<script>
+(function () {
+'use strict';
+/* =========================================================
+   資料區
+   ========================================================= */
+var NEEDS = [{"id": "hire", "label": "招到更適合的人", "theme": "人才管理", "svc": ["p03", "p08", "p02"], "reason": "建立職務標準與一致面試；若有歷史資料，可評估績效模型。"}, {"id": "onboard", "label": "讓新人更快上手", "theme": "人才管理", "svc": ["p01"], "reason": "協助主管取得因人而異的帶領方式。"}, {"id": "team", "label": "改善團隊管理與留才", "theme": "人才管理", "svc": ["p01", "p02"], "reason": "改善個別管理方式；有留任資料時可評估風險模型。"}, {"id": "work", "label": "減少重複行政工作", "theme": "智慧營運", "svc": ["p04"], "reason": "讓 AI 協助整理、查詢、準備表單及流程接續。"}, {"id": "ops", "label": "掌握訂單、庫存與財務", "theme": "智慧營運", "svc": ["p05", "p04"], "reason": "整合營運資料，再依流程評估 AI 助理。"}, {"id": "faq", "label": "降低客服工作負擔", "theme": "顧客服務", "svc": ["p06"], "reason": "先處理重複性常見詢問。"}, {"id": "shop", "label": "提升顧客購物體驗", "theme": "顧客服務", "svc": ["p07", "p06"], "reason": "協助顧客找到適合商品及資訊。"}, {"id": "safety", "label": "建立職場安全管理機制", "theme": "組織與職場安全", "svc": ["p09"], "reason": "建立預防、通報與應對制度。"}, {"id": "fund", "label": "運用政府資源推動轉型", "theme": "企業轉型", "svc": ["p10"], "reason": "評估企業資格、可用資源與計畫方向。"}];
+var EMAIL = 'contact@wepredict.io';
+var LINE_OA = 'https://line.me/R/ti/p/@451dutnw';
+var OA_MSG = 'https://line.me/R/oaMessage/%40451dutnw/?';
+var INDUSTRIES = ['manufacturing', 'retail', 'ecommerce', 'professional'];
+var GENERIC_BODY = '您好，我想了解企業改善方案，希望安排需求諮詢／產品示範。\n\n目前想改善的問題：\n';
+/* 案例資料：預設為空。核實比較基準、樣本、期間、對應產品並取得公開授權後，才加入並設 published:true。
+   結構：{ title:'', summary:'', metrics:[{label:'', value:'', note:''}], published:false } */
+var CASES = [];
+
+/* =========================================================
+   工具
+   ========================================================= */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function lineMsg(t) { return OA_MSG + encodeURIComponent(t); }
+function mailto(subject, body) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+var toastT;
+function toast(msg) {
+  var t = $('#toast'); $('#toastText').textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400);
+}
+function legacyCopy(text) {
+  try {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand && document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+  } catch (e) { return false; }
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function svcEl(id) { return document.getElementById(id); }
+function svcName(id) { var s = svcEl(id); return s ? s.getAttribute('data-name') : id; }
+
+/* =========================================================
+   選單
+   ========================================================= */
+var menuBtn = $('.menu-btn'), nav = $('#siteNav'), dock = $('#dock'), contactVisible = false;
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+  if (dock) dock.classList.toggle('hide', open || contactVisible);
+  if (open) { var f = nav.querySelector('a'); if (f) f.focus(); }
+}
+menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+nav.addEventListener('click', function (e) { if (e.target.closest('a') && nav.classList.contains('open')) setMenu(false); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+window.addEventListener('resize', function () { if (window.innerWidth > 959 && nav.classList.contains('open')) setMenu(false); });
+
+/* =========================================================
+   服務卡：展開、深層連結
+   ========================================================= */
+function setOpen(card, open) {
+  var b = card.querySelector('.svc-toggle');
+  card.classList.toggle('is-open', open);
+  b.setAttribute('aria-expanded', String(open));
+  b.querySelector('.lbl').textContent = open ? '收合說明' : '了解服務';
+}
+$$('.svc').forEach(function (card) {
+  card.querySelector('.svc-toggle').addEventListener('click', function () { setOpen(card, !card.classList.contains('is-open')); });
+});
+function focusService(id, instant) {
+  var card = svcEl(id); if (!card) return;
+  setOpen(card, true);
+  requestAnimationFrame(function () {
+    card.scrollIntoView({ behavior: (reduceMotion || instant) ? 'auto' : 'smooth', block: 'start' });
+    card.classList.remove('is-target'); void card.offsetWidth; card.classList.add('is-target');
+    var h = card.querySelector('h4'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
+}
+var SVC_RE = /^#p(0[1-9]|10)$/;
+function handleHash(instant) { if (SVC_RE.test(location.hash)) focusService(location.hash.slice(1), instant); }
+window.addEventListener('hashchange', function () { handleHash(false); });
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href^="#p"]');
+  if (a) { var h = a.getAttribute('href'); if (SVC_RE.test(h) && h === location.hash) { e.preventDefault(); focusService(h.slice(1)); } }
+});
+function goService(id) { if (location.hash === '#' + id) focusService(id); else location.hash = id; }
+
+/* =========================================================
+   需求探索器 + 加入需求摘要
+   ========================================================= */
+var picked = [], added = [];
+var needList = $('#needList'), recEmpty = $('#recEmpty'), recFull = $('#recFull'), recList = $('#recList'), recCount = $('#recCount'),
+    summaryText = $('#summaryText'), clearBtn = $('#needsClear');
+NEEDS.forEach(function (n) {
+  var li = el('li'), b = el('button', 'need-btn');
+  b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-need', n.id);
+  var chk = el('span', 'chk'); chk.setAttribute('aria-hidden', 'true');
+  chk.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var txt = el('span', null, n.label); txt.appendChild(el('span', 'th', n.theme));
+  b.appendChild(chk); b.appendChild(txt);
+  b.addEventListener('click', function () {
+    var i = picked.indexOf(n.id); if (i > -1) picked.splice(i, 1); else picked.push(n.id); update();
+  });
+  li.appendChild(b); needList.appendChild(li);
+});
+$$('[data-add]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var id = b.getAttribute('data-add'), i = added.indexOf(id);
+    if (i > -1) added.splice(i, 1); else { added.push(id); toast('已將「' + svcName(id) + '」加入需求摘要'); }
+    update();
+  });
+});
+clearBtn.addEventListener('click', function () { picked = []; added = []; update(); var f = needList.querySelector('button'); if (f) f.focus(); });
+$('#jumpRecs').addEventListener('click', function (e) { e.preventDefault(); var p = $('#recPanel'); p.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); p.focus({ preventScroll: true }); });
+
+function compute() {
+  var order = [], map = {};
+  NEEDS.forEach(function (n) {
+    if (picked.indexOf(n.id) < 0) return;
+    n.svc.forEach(function (s) { if (!map[s]) { map[s] = []; order.push(s); } map[s].push({ label: n.label + '：', reason: n.reason }); });
+  });
+  added.forEach(function (s) { if (!map[s]) { map[s] = []; order.push(s); } map[s].push({ label: '由您從服務介紹加入', reason: '' }); });
+  return { order: order, map: map };
+}
+function summaryOf(order) {
+  var lines = ['您好，我想了解企業改善方案。'];
+  if (picked.length) { lines.push('目前想改善：'); NEEDS.forEach(function (n) { if (picked.indexOf(n.id) > -1) lines.push('・' + n.label); }); }
+  lines.push('想進一步了解：'); order.forEach(function (s) { lines.push('・' + svcName(s)); });
+  lines.push('希望安排需求諮詢／產品示範。');
+  return lines.join('\n');
+}
+function update() {
+  $$('.need-btn', needList).forEach(function (b) { b.setAttribute('aria-pressed', String(picked.indexOf(b.getAttribute('data-need')) > -1)); });
+  $$('[data-add]').forEach(function (b) { b.setAttribute('aria-pressed', String(added.indexOf(b.getAttribute('data-add')) > -1)); });
+  var r = compute(), has = r.order.length > 0;
+  clearBtn.disabled = !(picked.length || added.length);
+  recEmpty.hidden = has; recFull.hidden = !has;
+  var jr = $('#jumpRecs'); jr.hidden = !has; if (has) jr.textContent = '查看建議方案（' + r.order.length + ' 項）';
+  $('#contactSum').hidden = !has; $('#contactCount').textContent = String(r.order.length);
+  $('#dockExplore').hidden = has; $('#dockCopy').hidden = !has;
+  $('#copyFallback').hidden = true;
+  recCount.textContent = '';
+  if (!has) {
+    recList.textContent = ''; summaryText.value = '';
+    $('#contactMail').href = mailto('企業改善方案洽詢', GENERIC_BODY);
+    $('#contactLine').href = LINE_OA; $('#dockLine').href = LINE_OA;
+    return;
+  }
+  recCount.appendChild(document.createTextNode('共')); recCount.appendChild(el('b', null, String(r.order.length))); recCount.appendChild(document.createTextNode('項相關方案'));
+  recList.textContent = '';
+  r.order.forEach(function (id) {
+    var card = svcEl(id), li = el('li', 'rec-item fade');
+    li.setAttribute('data-theme', card.getAttribute('data-theme'));
+    var bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true'); li.appendChild(bar);
+    var body = el('div'), h = el('h4', null, svcName(id)); h.appendChild(el('small', null, card.getAttribute('data-sub')));
+    body.appendChild(h); body.appendChild(el('p', 'lead', card.getAttribute('data-lead')));
+    var why = el('ul', 'rec-why'); why.setAttribute('aria-label', '推薦理由');
+    r.map[id].forEach(function (w) { var wl = el('li'); wl.appendChild(el('b', null, w.label)); wl.appendChild(document.createTextNode(w.reason)); why.appendChild(wl); });
+    body.appendChild(why);
+    var go = el('button', 'rec-go', '查看服務'); go.type = 'button'; go.setAttribute('aria-label', '查看服務：' + svcName(id));
+    go.addEventListener('click', function () { goService(id); });
+    body.appendChild(go); li.appendChild(body); recList.appendChild(li);
+  });
+  var s = summaryOf(r.order);
+  summaryText.value = s;
+  var mail = mailto('企業改善方案洽詢', s), line = lineMsg(s);
+  $('#mailSummary').href = mail; $('#contactMail').href = mail;
+  $('#lineSummary').href = line; $('#contactLine').href = line; $('#dockLine').href = line;
+}
+function doCopy(fromElsewhere) {
+  var text = summaryText.value; if (!text) return;
+  copyText(text).then(function (ok) {
+    if (ok) { toast('需求摘要已複製，可貼到 LINE 或 Email'); $('#copyFallback').hidden = true; return; }
+    $('#copyFallback').hidden = false;
+    if (fromElsewhere) $('#recPanel').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    summaryText.focus(); summaryText.select();
+  });
+}
+$('#copySummary').addEventListener('click', function () { doCopy(false); });
+$('#copySummary2').addEventListener('click', function () { doCopy(true); });
+$('#dockCopy').addEventListener('click', function () { doCopy(true); });
+update();
+
+/* =========================================================
+   通用頁籤（方向鍵）
+   ========================================================= */
+function tabs(buttons, onSelect, vertical) {
+  buttons.forEach(function (b, i) {
+    b.addEventListener('click', function () { onSelect(i); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, n = null, len = buttons.length;
+      if (k === 'ArrowRight' || (vertical && k === 'ArrowDown')) n = (i + 1) % len;
+      if (k === 'ArrowLeft' || (vertical && k === 'ArrowUp')) n = (i - 1 + len) % len;
+      if (k === 'Home') n = 0; if (k === 'End') n = len - 1;
+      if (n !== null) { e.preventDefault(); onSelect(n); buttons[n].focus(); }
+    });
+  });
+}
+function selectTab(buttons, i) {
+  buttons.forEach(function (b, j) { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+}
+
+/* AI 人才通 A/B */
+(function () {
+  var bs = $$('.seg [role="tab"]'), ps = [$('#ppA'), $('#ppB')];
+  tabs(bs, function (i) { selectTab(bs, i); ps.forEach(function (p, j) { p.hidden = i !== j; if (i === j) p.classList.add('fade'); }); });
+})();
+
+/* AI Agent 報價流程 */
+(function () {
+  var bs = $$('.step'), ps = $$('.ap'), play = $('#agentPlay'), reset = $('#agentReset'), cur = 0, maxDone = -1, timer = null;
+  function show(i) {
+    cur = i; if (i > maxDone) maxDone = i;
+    selectTab(bs, i);
+    bs.forEach(function (b, j) { b.classList.toggle('done', j <= maxDone && j !== i); });
+    ps.forEach(function (p, j) { p.classList.toggle('on', i === j); });
+  }
+  function stop() { clearInterval(timer); timer = null; play.disabled = false; play.querySelector('.lbl').textContent = '播放流程'; }
+  tabs(bs, function (i) {
+    stop(); show(i);
+    if (window.innerWidth < 900) { var p = $('.agent-panel'), r = p.getBoundingClientRect(); if (r.top > innerHeight - 120) p.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }
+  }, true);
+  play.addEventListener('click', function () {
+    stop(); maxDone = -1; show(0); play.disabled = true; play.querySelector('.lbl').textContent = '播放中';
+    timer = setInterval(function () { if (cur >= bs.length - 1) { stop(); return; } show(cur + 1); }, 1500);
+  });
+  reset.addEventListener('click', function () { stop(); maxDone = -1; show(0); bs.forEach(function (b) { b.classList.remove('done'); }); });
+})();
+
+/* ERP 節點 */
+(function () {
+  var ns = $$('.erp-node'), out = $('#erpOut');
+  ns.forEach(function (n) {
+    n.addEventListener('click', function () {
+      ns.forEach(function (m) { m.setAttribute('aria-pressed', String(m === n)); });
+      out.textContent = ''; out.appendChild(el('b', null, n.getAttribute('data-t'))); out.appendChild(document.createTextNode('　' + n.getAttribute('data-d')));
+    });
+  });
+})();
+
+/* 客服／導購模擬對話 */
+(function () {
+  var bs = $$('.chat-tabs [role="tab"]'), ps = $$('.chat-log');
+  tabs(bs, function (i) {
+    selectTab(bs, i);
+    ps.forEach(function (p, j) {
+      p.hidden = i !== j;
+      if (i === j) $$('.bub', p).forEach(function (b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; });
+    });
+  });
+})();
+
+/* 產業切換（?industry= 預選） */
+(function () {
+  var bs = $$('.ind-tabs [role="tab"]'), ps = $$('.ind-panel');
+  function sel(i, push) {
+    selectTab(bs, i); ps.forEach(function (p, j) { p.classList.toggle('on', i === j); });
+    if (push && history.replaceState) {
+      try { var u = new URL(location.href); u.searchParams.set('industry', INDUSTRIES[i]); history.replaceState(history.state, '', u.toString()); } catch (e) {}
+    }
+  }
+  tabs(bs, function (i) { sel(i, true); });
+  var q = null; try { q = new URLSearchParams(location.search).get('industry'); } catch (e) {}
+  var idx = INDUSTRIES.indexOf(q); sel(idx > -1 ? idx : 0, false);
+})();
+
+/* 案例區（核實後啟用） */
+(function () {
+  var list = CASES.filter(function (c) { return c && c.published === true; }), box = $('#caseStudies');
+  if (!box || !list.length) return;
+  box.hidden = false; box.style.marginTop = '48px';
+  box.appendChild(el('h3', null, '導入案例'));
+  var ul = el('ul', 'values');
+  list.forEach(function (c) {
+    var li = el('li'); li.appendChild(el('h4', null, c.title)); li.appendChild(el('p', null, c.summary));
+    (c.metrics || []).forEach(function (m) { li.appendChild(el('p', null, m.label + '：' + m.value + (m.note ? '（' + m.note + '）' : ''))); });
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+})();
+
+/* 捲動：子導覽目前位置、手機洽詢列 */
+if ('IntersectionObserver' in window) {
+  var sub = $$('.subnav a');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) sub.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)); }); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  $$('.theme').forEach(function (t) { io.observe(t); });
+  if (dock) {
+    var dio = new IntersectionObserver(function (es) {
+      contactVisible = es.some(function (en) { return en.isIntersecting; });
+      dock.classList.toggle('hide', contactVisible || nav.classList.contains('open'));
+    }, { threshold: 0.05 });
+    dio.observe($('#contact'));
+  }
+}
+
+if (SVC_RE.test(location.hash)) { handleHash(true); window.addEventListener('load', function () { handleHash(true); }); }
+})();
+
+</script>
+</body>
+</html>
