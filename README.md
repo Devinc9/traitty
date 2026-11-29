@@ -16,6 +16,7 @@
 | `yodwp/index.html` | `/traitty/yodwp/` | YOD 宥定｜企業 AI 解決方案入口頁（三個產品入口；素材與 React 都放在 `yodwp/` 內；字型來自 Google Fonts） |
 | `ida_ai/index.html` | `/traitty/ida_ai/` | 產業競爭力輔導團 AI人才通申請操作指引 v18（單檔，圖片已內嵌，約 1MB；內含製造業營業項目查詢，會呼叫 Google Apps Script） |
 | `solutions/index.html` | `/traitty/solutions/` | YOD × WePredict 企業 AI 方案地圖 v2.6（單檔；LINE 預覽標題為「YOD AI解決方案和顧問支援服務」） |
+| `clothing_demo/index.html` | `/traitty/clothing_demo/` | WePredict AI｜服飾業智慧營運方案（3 頁：簡介 `index.html`、功能導覽 `guide.html`、手機 DEMO `mobile.html`；截圖與 GIF 放在 `clothing_demo/assets/`，約 4.6MB；字型來自 Google Fonts）。畫面取自合作夥伴製作的服飾 ERP 操作示意，資料為範例；營運工作台的品牌字樣已遮蔽 |
 
 `traitty-keid.html` 與 `partner.html` 內容完全相同，只有 `og:url` 指向各自的網址。修改時兩個檔案要一起更新。
 
