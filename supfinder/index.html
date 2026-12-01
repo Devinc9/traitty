@@ -163,7 +163,7 @@ const QS=[["factory","有工廠登記","一般工廠登記，不含臨時登記"
 const BQ=[["is_branch","申請主體是分公司","分公司有統編也不行"],["china_capital","有陸資","投審司名錄；第三地區陸資 > 30% 或具控制力"],["neg_equity","最近一期淨值為負",""],["had_rd","已獲研發轉型支持補助","個案或產業聯盟"],["in_overseas_layout","正執行「布局海外市場計畫」","產發署計畫"]];
 const TL={any:"不限產業與規模",uni:"與大學老師合作",kids:"有育兒或請產假、育嬰假的員工",elderly:"有滿 65 歲想續僱的員工",emp3:"僱用 3 人以上",disab:"有身障或中高齡員工需調整工作",mfg_factory:"工廠登記",special_factory:"特定工廠／納管",mfg_any:"製造業身分",related_tech_svc:"關聯技術服務業（113 年起服務製造業實績）",tech_svc:"指定技術服務業",infosvc:"資訊服務業",design:"設計業",svc_tax:"稅籍屬商業服務業",import_export:"出進口廠商登記",sme:"中小企業",under30:"員工 30 人以下",us_tariff:"美國關稅影響佐證",intl_impact:"受國際經貿局勢影響",stores20:"帶動 20 家以上店家",sites200:"3 處場域、200 家據點",done_diag:"已完成 19+1 診斷",taipei_new:"臺北市新設 1 年內",taipei:"位於臺北市",taichung:"位於臺中市",south:"位於嘉義、臺南、高雄、屏東",startup8:"設立未滿 8 年",founded2018:"2018 年後設立",energy_user:"契約用電 ≥ 100 瓩",agri:"農企業、農民團體或智農技服業者",culture:"文化創意事業",incubator:"育成機構",youth_team:"青年創業團隊",startup_team:"新創團隊",founder:"個人創業者",worker:"在職勞工個人",district:"商圈組織",association:"公協會或團體",mice:"會展主辦單位"};
 const BL={is_branch:"分公司",china_capital:"陸資",neg_equity:"淨值為負",had_rd:"已獲研發轉型補助",in_overseas_layout:"執行中布局海外市場計畫"};
-const TOOL="v1.7";
+const TOOL="v1.8";
 const KEY="wp-subsidy-finder-v1";
 let F=blank();try{try{localStorage.removeItem(KEY)}catch(e){}const s=sessionStorage.getItem(KEY);if(s)F=Object.assign(blank(),JSON.parse(s));}catch(e){}
 function blank(){return{name:"",taxId:"",cid:"",city:"",year:"",capital:"",emp:"",stores:"",industry:"",goals:[],a:{},past:"",memo:"",picked:{}}}
@@ -171,7 +171,7 @@ function blank(){return{name:"",taxId:"",cid:"",city:"",year:"",capital:"",emp:"
 if(!F.cid&&F.taxId)F.cid=String(F.taxId).trim();
 let restored=!!(F.name||F.taxId);
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(F));}catch(e){}}
-function h(t,p){const e=document.createElement(t);if(p)for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}for(let i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(c=>{if(c==null||c===false)return;e.append(c instanceof Node?c:document.createTextNode(String(c)))});return e}
+function h(t,p){const e=document.createElement(t);if(p)for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}for(let i=2;i<arguments.length;i++)[].concat(arguments[i]).flat(Infinity).forEach(c=>{if(c==null||c===false)return;e.append(c instanceof Node?c:document.createTextNode(String(c)))});return e}
 const $=id=>document.getElementById(id);
 function pad(n){return String(n).padStart(2,"0")}
 function today(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
@@ -340,7 +340,7 @@ function applyRelay(j,cid,hint){setVal("name",j.name);setVal("taxId",cid);
   if(items.some(x=>/^I301/.test(x.code))&&!F.industry)setVal("industry","info");
   const filled=["公司名稱","統編"].concat(c?["縣市"]:[]).concat(cap?["資本額"]:[]).concat(yr?["設立年"]:[]).concat(items.length?[hasC?"C 類代碼→製造業":"所營事業無 C 類代碼"]:[]);
   return{c,items,filled}}
-function lookupId(id,hint){const my=++lkSeq;lkMsg("",["查詢統編 "+id+"…"]);
+function lookupId(id,hint){const my=++lkSeq;if(!keepSw)$("swNote").replaceChildren();lkMsg("",["查詢統編 "+id+"…"]);
   relay("id="+encodeURIComponent(id)).then(j=>{if(my!==lkSeq)return;
     if(!j.found){lkMsg("err",["查無統編 "+id+" 的公司登記。行號（商業登記）查不到。",h("br"),manualLink(id)]);return}
     const cid=j.id||id;
@@ -355,7 +355,7 @@ function lookupId(id,hint){const my=++lkSeq;lkMsg("",["查詢統編 "+id+"…"])
       items.length?h("details",null,h("summary",{text:"所營事業代碼 "+items.length+" 項"}),h("ul",null,items.map(x=>h("li",{text:x.code+" "+(x.name||"")})))):h("div",{class:"note",text:"所營事業不是代碼格式，C 類代碼請自行判斷"}),
       rec,h("div",{class:"note",text:"要補資本額、設立年、工廠、出進口、稅籍："}),manualLink(cid),h("span",{class:"note",text:"，整頁複製後貼到下方"})])
   }).catch(e=>{if(my===lkSeq)failMsg(e,id,true)})}
-function searchName(name){const my=++lkSeq;lkMsg("",["搜尋「"+name+"」…"]);
+function searchName(name){const my=++lkSeq;$("swNote").replaceChildren();lkMsg("",["搜尋「"+name+"」…"]);
   relay("q="+encodeURIComponent(name)).then(j=>{if(my!==lkSeq)return;const rows=j.list||[];
     if(!rows.length){lkMsg("err",["查無名稱含「"+name+"」的公司，試試較短的關鍵字或統編。",h("br"),manualLink(name)]);return}
     const exact=rows.filter(r=>r.name===name);if(rows.length===1||exact.length===1){const r=exact[0]||rows[0];lookupId(r.id,r);return}
