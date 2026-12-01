@@ -163,7 +163,7 @@ const QS=[["factory","有工廠登記","一般工廠登記，不含臨時登記"
 const BQ=[["is_branch","申請主體是分公司","分公司有統編也不行"],["china_capital","有陸資","投審司名錄；第三地區陸資 > 30% 或具控制力"],["neg_equity","最近一期淨值為負",""],["had_rd","已獲研發轉型支持補助","個案或產業聯盟"],["in_overseas_layout","正執行「布局海外市場計畫」","產發署計畫"]];
 const TL={any:"不限產業與規模",uni:"與大學老師合作",kids:"有育兒或請產假、育嬰假的員工",elderly:"有滿 65 歲想續僱的員工",emp3:"僱用 3 人以上",disab:"有身障或中高齡員工需調整工作",mfg_factory:"工廠登記",special_factory:"特定工廠／納管",mfg_any:"製造業身分",related_tech_svc:"關聯技術服務業（113 年起服務製造業實績）",tech_svc:"指定技術服務業",infosvc:"資訊服務業",design:"設計業",svc_tax:"稅籍屬商業服務業",import_export:"出進口廠商登記",sme:"中小企業",under30:"員工 30 人以下",us_tariff:"美國關稅影響佐證",intl_impact:"受國際經貿局勢影響",stores20:"帶動 20 家以上店家",sites200:"3 處場域、200 家據點",done_diag:"已完成 19+1 診斷",taipei_new:"臺北市新設 1 年內",taipei:"位於臺北市",taichung:"位於臺中市",south:"位於嘉義、臺南、高雄、屏東",startup8:"設立未滿 8 年",founded2018:"2018 年後設立",energy_user:"契約用電 ≥ 100 瓩",agri:"農企業、農民團體或智農技服業者",culture:"文化創意事業",incubator:"育成機構",youth_team:"青年創業團隊",startup_team:"新創團隊",founder:"個人創業者",worker:"在職勞工個人",district:"商圈組織",association:"公協會或團體",mice:"會展主辦單位"};
 const BL={is_branch:"分公司",china_capital:"陸資",neg_equity:"淨值為負",had_rd:"已獲研發轉型補助",in_overseas_layout:"執行中布局海外市場計畫"};
-const TOOL="v1.5";
+const TOOL="v1.6";
 const KEY="wp-subsidy-finder-v1";
 let F=blank();try{const s=localStorage.getItem(KEY);if(s)F=Object.assign(blank(),JSON.parse(s));}catch(e){}
 function blank(){return{name:"",taxId:"",cid:"",city:"",year:"",capital:"",emp:"",stores:"",industry:"",goals:[],a:{},past:"",memo:"",picked:{}}}
@@ -304,7 +304,16 @@ const u=$("urgent");if(up.length){u.append(h("b",{text:"近期截止："}),up.ma
 
 /* ---- company lookup (WePredict relay: GCIS open data) ---- */
 const RELAY="https://script.google.com/macros/s/AKfycbyL8Gu_qLVu-uTDqIOCKHR3Y7gMMYh8UTpvOnNvBruXgf6twBmFwJ8aEmc5yTdQoXV1/exec";
-function relay(q){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);return fetch(RELAY+"?"+q,{signal:ctl.signal}).then(r=>{clearTimeout(tm);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(j=>{if(!j||j.ok===false)throw new Error((j&&j.error)||"bad");return j})}
+function relay(q){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);return fetch(RELAY+"?"+q,{signal:ctl.signal}).then(r=>{clearTimeout(tm);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(j=>{if(!j||j.ok===false){const e=new Error((j&&j.error)||"bad");e.relay=j||{};throw e}return j})}
+/* v1.6：依錯誤種類說明原因（轉接回報／逾時／連不上／頁面處理出錯） */
+function whyFail(e,isId){const j=e&&e.relay;
+  if(j){if(j.error==="busy")return"經濟部商工資料目前同時查詢的人太多"+(isId?"，台灣公司網也沒查到":"（用統編查詢會自動改查台灣公司網）")+"。";
+    if(j.error==="bad_id")return"統編格式不對，請輸入 8 碼數字。";if(j.error==="bad_name")return"名稱關鍵字至少 2 個字。";
+    return"查詢轉接回報錯誤："+(j.message||j.error||"未知")+"。"}
+  if(e&&e.name==="AbortError")return"查詢超過 20 秒沒有回應。";
+  if(e&&e.name==="TypeError"&&/fetch|network|Failed/i.test(e.message||""))return"連不上查詢轉接（網路或 Google 服務）。";
+  return"頁面處理查詢結果時出錯（"+String(e&&e.message||e)+"），請把這句告訴維護者。"}
+function failMsg(e,v,isId){lkMsg("err",[whyFail(e,isId),h("br"),"請過幾分鐘再按查詢，或用下方台灣公司網複製貼上。",h("br"),manualLink(v)])}
 function half(s){return String(s).replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).trim()}
 function cityOf(addr){addr=String(addr||"").replace(/^台/,"臺");return CITIES.find(c=>addr.startsWith(c))||""}
 function rocYear(s){const m=/^(\d{2,3})\d{4}$/.exec(String(s||""));return m?String(+m[1]+1911):""}
@@ -325,20 +334,24 @@ function applyRelay(j,cid,hint){setVal("name",j.name);setVal("taxId",cid);
 function lookupId(id,hint){const my=++lkSeq;lkMsg("",["查詢統編 "+id+"…"]);
   relay("id="+encodeURIComponent(id)).then(j=>{if(my!==lkSeq)return;
     if(!j.found){lkMsg("err",["查無統編 "+id+" 的公司登記。行號（商業登記）查不到。",h("br"),manualLink(id)]);return}
-    const cid=j.id||id;let info;bindCompany(cid,j.name,()=>{info=applyRelay(j,cid,hint)});
+    const cid=j.id||id;
+    if(j.source==="twincn"&&j.twText){const R=parseTw(j.twText);if(!R.taxId)R.taxId=cid;if(!R.name)R.name=j.name||"";
+      let got=[];bindCompany(cid,R.name,()=>{got=fillTw(R)});showTw(R,got);
+      const box=$("lkOut").firstChild;if(box)box.prepend(h("div",{class:"note",text:"經濟部商工資料暫時查不到，這次改從台灣公司網帶入（自動判讀，請確認）。"}));return}
+    let info;bindCompany(cid,j.name,()=>{info=applyRelay(j,cid,hint)});
     const c=info.c,items=info.items;
     if(!c&&j.name)relay("q="+encodeURIComponent(j.name)).then(k=>{const r=(k.list||[]).find(x=>x.id===cid);const cc=r&&cityOf(r.addr);if(cc&&my===lkSeq){setVal("city",cc);save();render();const n=$("lkOut").querySelector(".ok div");if(n)n.textContent+="、縣市"}}).catch(()=>{});
     const rec=j.record&&j.record.state&&j.record.state!=="error"?h("div",{text:"19+1 輔導團申請紀錄："+(j.record.label||j.record.state)}):null;
     lkMsg("ok",[h("b",{text:(j.name||"")+"（"+(j.status||"")+"）"}),h("div",{text:"已帶入："+info.filled.join("、")}),
       items.length?h("details",null,h("summary",{text:"所營事業代碼 "+items.length+" 項"}),h("ul",null,items.map(x=>h("li",{text:x.code+" "+(x.name||"")})))):h("div",{class:"note",text:"所營事業不是代碼格式，C 類代碼請自行判斷"}),
       rec,h("div",{class:"note",text:"要補資本額、設立年、工廠、出進口、稅籍："}),manualLink(cid),h("span",{class:"note",text:"，整頁複製後貼到下方"})])
-  }).catch(()=>{if(my===lkSeq)lkMsg("err",["自動查詢暫時連不上，請用下方台灣公司網複製貼上。",h("br"),manualLink($("lk").value.trim())])})}
+  }).catch(e=>{if(my===lkSeq)failMsg(e,id,true)})}
 function searchName(name){const my=++lkSeq;lkMsg("",["搜尋「"+name+"」…"]);
   relay("q="+encodeURIComponent(name)).then(j=>{if(my!==lkSeq)return;const rows=j.list||[];
     if(!rows.length){lkMsg("err",["查無名稱含「"+name+"」的公司，試試較短的關鍵字或統編。",h("br"),manualLink(name)]);return}
     const exact=rows.filter(r=>r.name===name);if(rows.length===1||exact.length===1){const r=exact[0]||rows[0];lookupId(r.id,r);return}
     lkMsg("",[h("div",{text:"找到 "+rows.length+" 家"+(rows.length>=30?"以上":"")+"，請點選："}),rows.slice(0,30).map(r=>h("button",{type:"button",class:"pk",onclick:()=>lookupId(r.id,r)},r.name,h("small",{text:r.id+"　"+(r.addr||"")})))])
-  }).catch(()=>{if(my===lkSeq)lkMsg("err",["自動查詢暫時連不上，請用下方台灣公司網複製貼上。",h("br"),manualLink($("lk").value.trim())])})}
+  }).catch(e=>{if(my===lkSeq)failMsg(e,name,false)})}
 function twUrl(v){return /^\d{8}$/.test(v)?"https://twincn.com/item.aspx?no="+v:"https://twincn.com/Lq.aspx?q="+encodeURIComponent(v)}
 function doLookup(){const v=half($("lk").value);if(!v)return;if(/^\d{8}$/.test(v))lookupId(v);else searchName(v)}
 function parseTw(s){s=s.replace(/\r/g,"");const g=re=>{const m=re.exec(s);return m?m[1].trim():""};const R={};
