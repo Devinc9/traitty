@@ -27,8 +27,8 @@ a{color:#172D49}a:hover{color:#22406A}
 .flow2{stroke-dasharray:2 7;animation:flow 1.8s linear infinite}.orbit{transform-origin:50% 50%;animation:spin 140s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .ctac{transition:transform .25s}.ctac:hover{transform:translateY(-4px)}.beam{animation:beam 2.6s linear infinite}@keyframes beam{from{left:-30%}to{left:100%}}
 .blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
-.navl{display:flex;gap:4px;align-items:center}.dock{display:none}.qr{display:flex}.clab,.mseg{display:none}.lgrid,.rgrid,.cgrid{display:contents}
-@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navl a.nl{display:none}.stage{height:auto!important}.stage svg,.stage .scan{display:none}.stage .nd{position:static!important;width:100%!important;height:auto!important;min-height:52px;margin-bottom:8px}.clab{display:block}.h3c{display:none!important}.gal{display:none!important}.lgrid,.rgrid{display:block}.mhide{display:none!important}.mseg{display:flex;gap:6px;margin-bottom:12px}.mseg button{flex:1 1 0}.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cgrid .nd{margin:0!important;min-height:64px!important;padding:8px 10px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important}.cgrid .csub{display:none}.cgrid b{font-size:14px!important}.indlab{flex-basis:100%}}
+.navl{display:flex;gap:4px;align-items:center}.dock{display:none}.qr{display:flex}.clab,.mstep,.mnav,.mmeter{display:none}.lgrid,.rgrid,.cgrid{display:contents}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navl a.nl{display:none}.stage{height:auto!important}.stage svg,.stage .scan{display:none}.stage .nd{position:static!important;width:100%!important;height:auto!important;min-height:52px;margin-bottom:8px}.clab{display:block}.h3c{display:none!important}.gal{display:none!important}.lgrid,.rgrid{display:block}.mhide{display:none!important}.mstep,.mnav{display:block}.mstep{scroll-margin-top:150px}.mnav{margin-top:6px}.mmeter{display:block;position:sticky;top:68px;z-index:30;margin:0 -20px 14px;padding:10px 20px;background:#0B1A30;isolation:isolate;border-bottom:1px solid rgba(111,194,199,.35);box-shadow:0 8px 18px rgba(0,0,0,.25)}.cgrid,.cglab{display:none!important}.lgrid .nd,.rgrid .nd{min-height:50px}.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cgrid .nd{margin:0!important;min-height:64px!important;padding:8px 10px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important}.cgrid .csub{display:none}.cgrid b{font-size:14px!important}.indlab{flex-basis:100%}}
 @media (max-width:640px){.wrap{padding:0 20px}.g2,.g3,.g4{grid-template-columns:1fr}.h1{font-size:36px!important}.qr{display:none}.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 16px;background:rgba(255,255,255,.95);box-shadow:0 -6px 20px rgba(19,40,66,.15)}.pb{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){.flow,.flow2,.pulse,.scan,.blink,.orbit,.beam{animation:none}}
 </style>
@@ -104,6 +104,13 @@ a{color:#172D49}a:hover{color:#22406A}
 <div class="h3c" style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8FA6C4;letter-spacing:.08em;margin-bottom:10px">
 <span style="width:28%">01 · 目前的狀況（可複選）</span><span style="width:26%;text-align:center">02 · 九項方案</span><span style="width:28%;text-align:right">03 · 想達到的效果（可複選）</span>
 </div>
+<div aria-live="polite" class="mmeter">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span style="font-size:13px;font-weight:700;color:#6FC2C7">配對進度　已連上 {{ V.selCount }} / 9</span>
+<span style="display:flex;gap:4px"><i :style="m.dotStyle" v-for="m in V.cnodes"></i></span>
+</div>
+<p style="font-size:13px;color:#DCE5F0;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ V.meterNames }}</p>
+</div>
 <div class="stage" style="position:relative;height:672px;max-width:1120px;margin:0 auto">
 <svg aria-hidden="true" preserveaspectratio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible" viewbox="0 0 1000 672">
 
@@ -111,7 +118,13 @@ a{color:#172D49}a:hover{color:#22406A}
 
 </svg>
 <div class="scan" style="position:absolute;left:37%;width:26%;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#8FE3E8,transparent);box-shadow:0 0 14px #6FC2C7" v-if="V.scanning"></div>
-<div aria-label="選擇清單" class="mseg" role="tablist"><button :aria-selected="V.mobL" :style="V.mobLStyle" @click="V.pickMobL" role="tab" type="button">01 目前的狀況{{ V.mobLCount }}</button><button :aria-selected="V.mobR" :style="V.mobRStyle" @click="V.pickMobR" role="tab" type="button">03 想達到的效果{{ V.mobRCount }}</button></div>
+<div class="mstep">
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:13px;font-weight:700">
+<span :style="V.st1">1 目前狀況</span><span style="color:#5E7391">›</span><span :style="V.st2">2 想要的效果</span><span style="color:#5E7391">›</span><span :style="V.st3">3 配對結果</span>
+</div>
+<p style="font-size:19px;font-weight:800;line-height:1.4;margin-bottom:4px">{{ V.mobQ }}</p>
+<p style="font-size:13.5px;color:#A9B9CF;margin-bottom:12px">可複選，選了會立刻在上方的配對進度看到結果。</p>
+</div>
 <div :class="V.lCls">
 
 <button :aria-label="n.aria" :aria-pressed="n.sel" :style="n.style" @click="n.toggle" class="nd" type="button" v-for="n in V.lnodes"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6;margin-right:8px">{{ n.no }}</span><span style="flex:1 1 auto">{{ n.label }}</span><span style="flex:none;margin-left:6px;font-size:11.5px;font-weight:700;color:#0B1A30;background:#F2C46D;border-radius:999px;padding:1px 8px" v-if="n.hint">常見</span></button>
@@ -122,7 +135,11 @@ a{color:#172D49}a:hover{color:#22406A}
 <button :aria-pressed="n.sel" :style="n.style" @click="n.toggle" class="nd" type="button" v-for="n in V.rnodes">{{ n.label }}<span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6;margin-left:8px">{{ n.no }}</span></button>
 
 </div>
-<p class="clab" style="font-size:13px;color:#8FA6C4;margin:18px 0 10px">02 · 九項方案（亮起＝建議了解，點選可直接加入）</p>
+<div class="mnav">
+<button @click="V.pickMobR" style="width:100%;min-height:52px;border-radius:12px;border:0;background:#fff;color:#0B1A30;font-weight:800;font-size:16px" type="button" v-if="V.mobL">下一步：想要的效果 →</button>
+<div style="display:flex;gap:8px" v-if="V.mobR"><button @click="V.pickMobL" style="flex:1 1 0;min-height:52px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;font-size:15px" type="button">← 上一步</button><a @click="V.pickMobDone" href="#matchResult" style="flex:2 1 0;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#fff;color:#0B1A30;font-weight:800;font-size:16px;text-decoration:none">看配對結果 ↓</a></div>
+</div>
+<p class="clab cglab" style="font-size:13px;color:#8FA6C4;margin:18px 0 10px">02 · 九項方案（亮起＝建議了解，點選可直接加入）</p>
 <div class="cgrid">
 
 <button :aria-pressed="n.on" :class="n.cls" :style="n.style" @click="n.toggle" type="button" v-for="n in V.cnodes">
@@ -132,7 +149,7 @@ a{color:#172D49}a:hover{color:#22406A}
 
 </div>
 </div>
-<div aria-live="polite" style="margin-top:36px;background:#fff;color:#1B2636;border-radius:22px;padding:26px 28px">
+<div aria-live="polite" id="matchResult" style="margin-top:36px;background:#fff;color:#1B2636;border-radius:22px;padding:26px 28px;scroll-margin-top:150px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px solid #D9E2ED;padding-bottom:12px;margin-bottom:16px">
 <h3 style="font-size:20px;color:#172D49">配對結果</h3>
 <span style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#1D6E73"><span :class="V.statusCls">{{ V.statusText }}</span></span>
@@ -931,7 +948,7 @@ class Component extends DCLogic {
     });
     var cnodes = D.order.map(function (id) {
       var v = SV[id], sc = score[id] || 0, on = sc > 0, pinned = s.added.indexOf(id) > -1;
-      return { name: v.name, sub: v.sub, cat: v.cat, glow: v.glow, on: on, dots: on ? dots(sc) : '○○○', cls: on ? 'nd pulse' : 'nd',
+      return { dotStyle: 'display:block;width:10px;height:10px;border-radius:50%;' + (on ? 'background:' + v.glow + ';box-shadow:0 0 8px ' + v.glow : 'background:rgba(255,255,255,.14)'), name: v.name, sub: v.sub, cat: v.cat, glow: v.glow, on: on, dots: on ? dots(sc) : '○○○', cls: on ? 'nd pulse' : 'nd',
         toggle: function () { self.toggleIn('added', id); },
         style: '--g:' + v.glow + ';position:absolute;left:37%;width:26%;top:' + (cy[id] - 30) + 'px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;border-radius:12px;text-align:left;color:' + (on ? '#fff' : '#9DB0C8') + ';background:' + (on ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.03)') + ';border:1.5px solid ' + (on ? v.glow : 'rgba(255,255,255,.12)') + (on ? ';box-shadow:0 0 18px ' + v.glow + '55' : '') + (pinned ? ';outline:2px dashed ' + v.glow + ';outline-offset:2px' : '') };
     });
@@ -1016,6 +1033,8 @@ class Component extends DCLogic {
       ['stock', '庫存管理', '庫存集中記錄，確認可用數量與交期時不再各自詢問。', 22, 66],
       ['ship', '出貨管理', '出貨進度與訂單狀態對應，管理者更清楚哪些工作尚待處理。', 78, 66]];
     var curErp = null; ERP.forEach(function (n) { if (n[0] === s.erp) curErp = n; });
+    function scrollFinder() { try { var el = document.querySelector('.mstep'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    function stepStyle(cur, done) { return 'padding:5px 10px;border-radius:999px;white-space:nowrap;' + (cur ? 'background:#fff;color:#0B1A30' : (done ? 'background:rgba(111,194,199,.2);color:#A5DDE0' : 'background:rgba(255,255,255,.06);color:#8FA6C4')); }
     var faqs = FAQ.map(function (f, i) {
       var open = s.faq === i;
       return { q: f[0], a: f[1], open: open, sign: open ? '−' : '＋', toggle: function () { self.setState({ faq: open ? -1 : i }); } };
@@ -1063,9 +1082,13 @@ class Component extends DCLogic {
       subTabs: subTabs, subMfg: s.sub === 'mfg', subRd: s.sub === 'rd', subOther: s.sub === 'other',
       faqs: faqs,
       mobL: s.mob === 'L', mobR: s.mob === 'R',
+      mobQ: s.mob === 'L' ? '您的企業目前遇到什麼狀況？' : '希望達到什麼效果？',
+      st1: stepStyle(s.mob === 'L', s.pains.length > 0), st2: stepStyle(s.mob === 'R', s.goals.length > 0), st3: stepStyle(s.mob === 'D', false),
+      pickMobDone: function () { self.setState({ mob: 'R' }); },
+      meterNames: list.length ? list.map(function (id) { return SV[id].name; }).join('・') : '尚未連上方案',
       lCls: 'lgrid' + (s.mob === 'L' ? '' : ' mhide'), rCls: 'rgrid' + (s.mob === 'R' ? '' : ' mhide'),
       mobLCount: s.pains.length ? '（' + s.pains.length + '）' : '', mobRCount: s.goals.length ? '（' + s.goals.length + '）' : '',
-      pickMobL: function () { self.setState({ mob: 'L' }); }, pickMobR: function () { self.setState({ mob: 'R' }); },
+      pickMobL: function () { self.setState({ mob: 'L' }); scrollFinder(); }, pickMobR: function () { self.setState({ mob: 'R' }); scrollFinder(); },
       mobLStyle: 'min-height:46px;border-radius:12px;font-weight:700;font-size:14.5px;border:1.5px solid ' + (s.mob === 'L' ? '#fff;background:#fff;color:#0B1A30' : 'rgba(255,255,255,.25);background:transparent;color:#DCE5F0'),
       mobRStyle: 'min-height:46px;border-radius:12px;font-weight:700;font-size:14.5px;border:1.5px solid ' + (s.mob === 'R' ? '#fff;background:#fff;color:#0B1A30' : 'rgba(255,255,255,.25);background:transparent;color:#DCE5F0'),
       erpNodes: ERP.map(function (n) {
