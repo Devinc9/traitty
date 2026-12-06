@@ -27,8 +27,8 @@ a{color:#172D49}a:hover{color:#22406A}
 .flow2{stroke-dasharray:2 7;animation:flow 1.8s linear infinite}.orbit{transform-origin:50% 50%;animation:spin 140s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .ctac{transition:transform .25s}.ctac:hover{transform:translateY(-4px)}.beam{animation:beam 2.6s linear infinite}@keyframes beam{from{left:-30%}to{left:100%}}
 .blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
-.navl{display:flex;gap:4px;align-items:center}.dock{display:none}.qr{display:flex}.clab{display:none}
-@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navl a.nl{display:none}.stage{height:auto!important}.stage svg,.stage .scan{display:none}.stage .nd{position:static!important;width:100%!important;height:auto!important;min-height:52px;margin-bottom:8px}.clab{display:block}.h3c{display:none}.gal{display:none!important}}
+.navl{display:flex;gap:4px;align-items:center}.dock{display:none}.qr{display:flex}.clab,.mseg{display:none}.lgrid,.rgrid,.cgrid{display:contents}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.navl a.nl{display:none}.stage{height:auto!important}.stage svg,.stage .scan{display:none}.stage .nd{position:static!important;width:100%!important;height:auto!important;min-height:52px;margin-bottom:8px}.clab{display:block}.h3c{display:none!important}.gal{display:none!important}.lgrid,.rgrid{display:block}.mhide{display:none!important}.mseg{display:flex;gap:6px;margin-bottom:12px}.mseg button{flex:1 1 0}.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cgrid .nd{margin:0!important;min-height:64px!important;padding:8px 10px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important}.cgrid .csub{display:none}.cgrid b{font-size:14px!important}.indlab{flex-basis:100%}}
 @media (max-width:640px){.wrap{padding:0 20px}.g2,.g3,.g4{grid-template-columns:1fr}.h1{font-size:36px!important}.qr{display:none}.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 16px;background:rgba(255,255,255,.95);box-shadow:0 -6px 20px rgba(19,40,66,.15)}.pb{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){.flow,.flow2,.pulse,.scan,.blink,.orbit,.beam{animation:none}}
 </style>
@@ -95,7 +95,7 @@ a{color:#172D49}a:hover{color:#22406A}
 <h2 style="font-size:36px;margin-bottom:10px">您的企業最想解決什麼？</h2>
 <p style="font-size:17px;color:#B7C7DA;margin-bottom:22px;max-width:48em">左邊點目前的狀況，右邊點想達到的效果，中間對應的方案會連線亮起。實線是主要對應，虛線是相關方案；連上的線越多，越值得優先了解。</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px">
-<span style="font-size:14px;color:#8FA6C4;margin-right:4px">您的產業（選填，會寫進摘要）</span>
+<span class="indlab" style="font-size:14px;color:#8FA6C4;margin-right:4px">您的產業（選填，會寫進摘要）</span>
 
 <button :aria-pressed="ind.sel" :style="ind.style" @click="ind.pick" type="button" v-for="ind in V.industries">{{ ind.label }}</button>
 
@@ -111,21 +111,26 @@ a{color:#172D49}a:hover{color:#22406A}
 
 </svg>
 <div class="scan" style="position:absolute;left:37%;width:26%;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#8FE3E8,transparent);box-shadow:0 0 14px #6FC2C7" v-if="V.scanning"></div>
-<p class="clab" style="font-size:13px;color:#8FA6C4;margin:4px 0 8px">01 · 目前的狀況（可複選）</p>
+<div aria-label="選擇清單" class="mseg" role="tablist"><button :aria-selected="V.mobL" :style="V.mobLStyle" @click="V.pickMobL" role="tab" type="button">01 目前的狀況{{ V.mobLCount }}</button><button :aria-selected="V.mobR" :style="V.mobRStyle" @click="V.pickMobR" role="tab" type="button">03 想達到的效果{{ V.mobRCount }}</button></div>
+<div :class="V.lCls">
 
 <button :aria-label="n.aria" :aria-pressed="n.sel" :style="n.style" @click="n.toggle" class="nd" type="button" v-for="n in V.lnodes"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6;margin-right:8px">{{ n.no }}</span><span style="flex:1 1 auto">{{ n.label }}</span><span style="flex:none;margin-left:6px;font-size:11.5px;font-weight:700;color:#0B1A30;background:#F2C46D;border-radius:999px;padding:1px 8px" v-if="n.hint">常見</span></button>
 
-<p class="clab" style="font-size:13px;color:#8FA6C4;margin:14px 0 8px">02 · 九項方案（亮起＝建議了解）</p>
-
-<button :aria-pressed="n.on" :class="n.cls" :style="n.style" @click="n.toggle" type="button" v-for="n in V.cnodes">
-<span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.3"><span :style="'font-size:11.5px;font-weight:700;color:' + (n.glow)">{{ n.cat }}</span><b style="font-size:15px;white-space:nowrap">{{ n.name }}<span style="font-weight:500;font-size:12px;opacity:.75;margin-left:6px">{{ n.sub }}</span></b></span>
-<span :style="'font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:2px;color:' + (n.glow) + ';flex:none'">{{ n.dots }}</span>
-</button>
-
-<p class="clab" style="font-size:13px;color:#8FA6C4;margin:14px 0 8px">03 · 想達到的效果（可複選）</p>
+</div>
+<div :class="V.rCls">
 
 <button :aria-pressed="n.sel" :style="n.style" @click="n.toggle" class="nd" type="button" v-for="n in V.rnodes">{{ n.label }}<span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6;margin-left:8px">{{ n.no }}</span></button>
 
+</div>
+<p class="clab" style="font-size:13px;color:#8FA6C4;margin:18px 0 10px">02 · 九項方案（亮起＝建議了解，點選可直接加入）</p>
+<div class="cgrid">
+
+<button :aria-pressed="n.on" :class="n.cls" :style="n.style" @click="n.toggle" type="button" v-for="n in V.cnodes">
+<span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.3"><span :style="'font-size:11.5px;font-weight:700;color:' + (n.glow)">{{ n.cat }}</span><b style="font-size:15px;white-space:nowrap">{{ n.name }}<span class="csub" style="font-weight:500;font-size:12px;opacity:.75;margin-left:6px">{{ n.sub }}</span></b></span>
+<span :style="'font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:2px;color:' + (n.glow) + ';flex:none'">{{ n.dots }}</span>
+</button>
+
+</div>
 </div>
 <div aria-live="polite" style="margin-top:36px;background:#fff;color:#1B2636;border-radius:22px;padding:26px 28px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px solid #D9E2ED;padding-bottom:12px;margin-bottom:16px">
@@ -520,7 +525,7 @@ class DCLogic {
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { erp: '', open: [], ind: '', pains: [], goals: [], added: [], demo: 'talent', emp: 'A', step: 0, bot: 0, sub: 'mfg', faq: 0, copied: false, ref: 'web', scanning: false };
+    this.state = { mob: 'L', erp: '', open: [], ind: '', pains: [], goals: [], added: [], demo: 'talent', emp: 'A', step: 0, bot: 0, sub: 'mfg', faq: 0, copied: false, ref: 'web', scanning: false };
   }
   componentDidMount() {
     try {
@@ -1057,6 +1062,12 @@ class Component extends DCLogic {
       services: services,
       subTabs: subTabs, subMfg: s.sub === 'mfg', subRd: s.sub === 'rd', subOther: s.sub === 'other',
       faqs: faqs,
+      mobL: s.mob === 'L', mobR: s.mob === 'R',
+      lCls: 'lgrid' + (s.mob === 'L' ? '' : ' mhide'), rCls: 'rgrid' + (s.mob === 'R' ? '' : ' mhide'),
+      mobLCount: s.pains.length ? '（' + s.pains.length + '）' : '', mobRCount: s.goals.length ? '（' + s.goals.length + '）' : '',
+      pickMobL: function () { self.setState({ mob: 'L' }); }, pickMobR: function () { self.setState({ mob: 'R' }); },
+      mobLStyle: 'min-height:46px;border-radius:12px;font-weight:700;font-size:14.5px;border:1.5px solid ' + (s.mob === 'L' ? '#fff;background:#fff;color:#0B1A30' : 'rgba(255,255,255,.25);background:transparent;color:#DCE5F0'),
+      mobRStyle: 'min-height:46px;border-radius:12px;font-weight:700;font-size:14.5px;border:1.5px solid ' + (s.mob === 'R' ? '#fff;background:#fff;color:#0B1A30' : 'rgba(255,255,255,.25);background:transparent;color:#DCE5F0'),
       erpNodes: ERP.map(function (n) {
         var sel = s.erp === n[0];
         return { label: n[1], sel: sel, pick: function () { self.setState({ erp: sel ? '' : n[0] }); },
